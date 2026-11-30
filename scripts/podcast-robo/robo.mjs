@@ -149,7 +149,13 @@ async function gerar(p, s, id) {
     await caixa.click();
     await p.getByRole('option', { name: nome, exact: true }).or(p.getByRole('menuitemradio', { name: nome, exact: true })).first().click();
   }
-  const escolhido = (await caixa.innerText()).trim();
+  // o botão novo demora a mostrar o idioma escolhido (o menu ainda fecha): espera até 5 s; tira o nome do ícone da seta
+  let escolhido = '';
+  for (let i = 0; i < 10; i++) {
+    escolhido = (await caixa.innerText()).replace(/keyboard_arrow_\w+/g, '').trim();
+    if (escolhido.includes(nome)) break;
+    await p.waitForTimeout(500);
+  }
   if (!escolhido.includes(nome)) throw new Error(`idioma do áudio é "${escolhido}", esperado ${nome}`);
   if (s.foco?.[cod]) await d.getByLabel('Em quais aspectos os apresentadores de IA devem se concentrar', { exact: false }).fill(s.foco[cod]);
   const gerarJa = d.getByRole('button', { name: 'Gere agora mesmo' });
