@@ -95,7 +95,11 @@ function publicar(s, id, arquivo, titulo) { // id do episódio: "<slug>" ou "<sl
   execFileSync('python3', [path.join(s.repo, s.verificar)], { stdio: 'inherit', env: amb });
   git(s, 'add', '-A');
   git(s, '-c', 'user.name=robo-podcast', '-c', 'user.email=tech.aetsolidez@gmail.com', 'commit', '-q', '-m', `Podcast: ${titulo} (${id})`);
-  if (!TESTE) git(s, 'push', '-q', 'origin', 'main'); // na hora: deixa a main livre para outras mudanças
+  if (!TESTE) { // na hora: deixa a main livre para outras mudanças
+    // alguém pode ter enviado à main durante o trecho/verificação (29/11/2026): põe o episódio por cima e tenta de novo
+    try { git(s, 'push', '-q', 'origin', 'main'); }
+    catch { git(s, 'pull', '-q', '--rebase'); git(s, 'push', '-q', 'origin', 'main'); }
+  }
 }
 
 // ---------- Chrome / NotebookLM ----------
@@ -252,7 +256,9 @@ async function main() {
           else {
             try { publicar(s, id, r.arquivo, r.titulo); }
             catch (e) { // desfaz o meio-publicado
-              git(s, 'reset', '-q', '--hard'); git(s, 'clean', '-qfd', 'podcast', 'scripts');
+              // volta à main do GitHub: só reset em HEAD deixava o commit local preso e todo pull seguinte falhava (29/11/2026)
+              if (!TESTE) { try { git(s, 'rebase', '--abort'); } catch {} git(s, 'fetch', '-q'); }
+              git(s, 'reset', '-q', '--hard', TESTE ? 'HEAD' : 'origin/main'); git(s, 'clean', '-qfd', 'podcast', 'scripts');
               parados.add(id); avisar(`Não publiquei ${id}: ${e.message.split('\n')[0]}`); throw e;
             }
             fs.rmSync(path.dirname(r.arquivo), { recursive: true, force: true }); // original já conferido no HD
