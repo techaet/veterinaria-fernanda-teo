@@ -69,6 +69,13 @@
   "podcast_aviso": "Conversa em áudio gerada com inteligência artificial a partir do artigo da Dra. Fernanda Teo. Conteúdo educativo: não substitui a consulta.",
   "podcasts": [
     {
+      "artigo": "brincar-com-o-cao-convite-e-vinculo",
+      "titulo": "Como os cães interpretam a brincadeira humana",
+      "data": "2026-11-30",
+      "duracao": "21 min",
+      "trecho": "Bater palmas ou gesticular ativamente com as mãos na direção do rosto do cão pode ser interpretado por ele como um sinal de alerta."
+    },
+    {
       "artigo": "agua-no-verao-caes-gatos-beber-mais",
       "titulo": "Por que gatos preferem comer água",
       "data": "2026-11-30",
