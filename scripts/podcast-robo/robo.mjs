@@ -143,10 +143,11 @@ async function gerar(p, s, id) {
   const d = p.getByRole('dialog');
   await d.getByText('Análise detalhada', { exact: true }).click();
   await d.getByRole('radio', { name: 'Padrão' }).click();
-  const nome = IDIOMAS[cod], caixa = d.getByRole('combobox').first();
+  // até 24/11/2026 a caixa era combobox com option; em 26/11 virou botão "Selecione o idioma" com menuitemradio: aceita os dois
+  const nome = IDIOMAS[cod], caixa = d.getByRole('combobox').or(d.getByRole('button', { name: /^Selecione o idioma/ })).first();
   if (!(await caixa.innerText()).includes(nome)) {
     await caixa.click();
-    await p.getByRole('option', { name: nome, exact: true }).click();
+    await p.getByRole('option', { name: nome, exact: true }).or(p.getByRole('menuitemradio', { name: nome, exact: true })).first().click();
   }
   const escolhido = (await caixa.innerText()).trim();
   if (!escolhido.includes(nome)) throw new Error(`idioma do áudio é "${escolhido}", esperado ${nome}`);
@@ -221,6 +222,8 @@ async function main() {
             if (/deslogado/.test(e.message)) throw e;
             est[id] = { status: 'erro', erro: e.message.split('\n')[0], tentativas: (est[id]?.tentativas || 0) + 1 };
             gravarEstado(s); log(`ERRO ao gerar ${id}: ${est[id].erro}`);
+            // sem aviso o artigo ficava sem episódio calado (26/11/2026)
+            if (est[id].tentativas >= MAX_TENTATIVAS) avisar(`Desisti de ${id} depois de ${MAX_TENTATIVAS} tentativas: ${est[id].erro}`);
           }
         }
       }
@@ -236,7 +239,10 @@ async function main() {
         try {
           const r = await conferir(b, p, id, v.notebook);
           if (r === 'gerando') continue;
-          if (r === 'erro') { Object.assign(v, { status: 'erro', erro: 'o NotebookLM não gerou o áudio' }); log(`ERRO ${id}: áudio não gerado`); }
+          if (r === 'erro') {
+            Object.assign(v, { status: 'erro', erro: 'o NotebookLM não gerou o áudio' }); log(`ERRO ${id}: áudio não gerado`);
+            if ((v.tentativas || 0) >= MAX_TENTATIVAS) avisar(`Desisti de ${id} depois de ${MAX_TENTATIVAS} tentativas: o NotebookLM não gerou o áudio`);
+          }
           else {
             try { publicar(s, id, r.arquivo, r.titulo); }
             catch (e) { // desfaz o meio-publicado
