@@ -4,7 +4,7 @@ Uso: python3 scripts/adicionar_podcast.py <slug-do-artigo> <arquivo.m4a> "<títu
 Faz: copia o original para o HD (SHA-256 conferido, linha no _LOG.md e no manifesto.csv), gera o MP3
 mono 64 kbps em podcast/audio/, põe o episódio no topo de "podcasts" em scripts/site.json e roda o sincronizar.
 Não faz commit."""
-import hashlib, json, os, shutil, subprocess, sys
+import hashlib, json, os, shutil, subprocess, sys, tempfile
 from datetime import date, datetime
 from pathlib import Path
 
@@ -12,6 +12,22 @@ RAIZ = Path(__file__).resolve().parent.parent
 HD = Path(os.environ.get("AET_HD", "/Volumes/Extreme SSD"))  # servidor: o volume do bot da marca (o vps-sync traz ao HD)
 MARCA = HD / "AET/fernanda-teo"
 
+
+
+def volume_de_podcast(origem, tmp):
+    """Volume de podcast (-16 LUFS, pico -1 dBTP) pela ffmpeg-skill antes do MP3 (Leonardo, 02/12/2026: todo processo
+    criativo passa pela skill). O original no HD fica como veio. Sem a skill ou com erro, o MP3 sai do original e avisa."""
+    for d in (os.environ.get("FFMPEG_SKILL"), "/opt/ffmpeg-skill/scripts", os.path.expanduser("~/.claude/skills/ffmpeg-skill/scripts")):
+        if d and os.path.isfile(os.path.join(d, "loudness.py")):
+            saida = os.path.join(tmp, "volume" + Path(origem).suffix)
+            r = subprocess.run(["python3", os.path.join(d, "loudness.py"), str(origem), "-I", "-16", "-o", saida,
+                                "--overwrite", "--json-brief"], capture_output=True, text=True)
+            if r.returncode == 0:
+                return saida
+            print(f"aviso: volume não ajustado pela ffmpeg-skill: {(r.stderr.strip().splitlines() or ['?'])[-1]}", file=sys.stderr)
+            return str(origem)
+    print("aviso: sem ffmpeg-skill; MP3 do original, sem ajuste de volume", file=sys.stderr)
+    return str(origem)
 
 def sha(p):
     h = hashlib.sha256()
@@ -51,8 +67,10 @@ def main(slug, origem, titulo):
 
     # 2. MP3 do site
     mp3.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(origem), "-ac", "1", "-b:a", "64k", "-id3v2_version", "3",
-                    "-metadata", f"title={titulo}", "-metadata", "artist=Dra. Fernanda Teo", str(mp3)], check=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        fonte = volume_de_podcast(origem, tmp)
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", fonte, "-ac", "1", "-b:a", "64k", "-id3v2_version", "3",
+                        "-metadata", f"title={titulo}", "-metadata", "artist=Dra. Fernanda Teo", str(mp3)], check=True)
     seg = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(mp3)],
                                check=True, capture_output=True, text=True).stdout)
 
