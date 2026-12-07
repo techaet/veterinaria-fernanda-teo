@@ -69,6 +69,13 @@
   "podcast_aviso": "Conversa em áudio gerada com inteligência artificial a partir do artigo da Dra. Fernanda Teo. Conteúdo educativo: não substitui a consulta.",
   "podcasts": [
     {
+      "artigo": "cao-enjoa-ou-se-agita-no-carro",
+      "titulo": "Por que cachorros passam mal no carro",
+      "data": "2026-12-07",
+      "duracao": "18 min",
+      "trecho": "Uma única viagem traumatizante pode reconfigurar as sinapses, fazendo com que o simples som da chave do carro ou o clique daquela porta destravando deflagrem imediatamente uma resposta de luta ou fuga."
+    },
+    {
       "artigo": "brincar-com-o-cao-convite-e-vinculo",
       "titulo": "Como os cães interpretam a brincadeira humana",
       "data": "2026-11-30",
