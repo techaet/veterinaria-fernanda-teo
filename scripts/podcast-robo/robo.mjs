@@ -98,7 +98,8 @@ function publicar(s, id, arquivo, titulo) { // id do episódio: "<slug>" ou "<sl
   if (!TESTE) { // na hora: deixa a main livre para outras mudanças
     // alguém pode ter enviado à main durante o trecho/verificação (29/11/2026): põe o episódio por cima e tenta de novo
     try { git(s, 'push', '-q', 'origin', 'main'); }
-    catch { git(s, 'pull', '-q', '--rebase'); git(s, 'push', '-q', 'origin', 'main'); }
+    // o rebase regrava o commit e exige autor: o contêiner não tem git config, e sem isso o pull falhava (07/12/2026)
+    catch { git(s, '-c', 'user.name=robo-podcast', '-c', 'user.email=tech.aetsolidez@gmail.com', 'pull', '-q', '--rebase'); git(s, 'push', '-q', 'origin', 'main'); }
   }
 }
 
@@ -145,17 +146,26 @@ async function gerar(p, s, id) {
   await fecharAvisos(p);
   await p.locator('[aria-label="Resumo em Áudio"]').first().click();
   const d = p.getByRole('dialog');
-  await d.getByText('Análise detalhada', { exact: true }).click();
-  // até 03/12/2026 a duração era rádio "Padrão"; depois virou botão "Duração Padrão", que já vem em Padrão: aceita os dois
-  const radioPadrao = d.getByRole('radio', { name: 'Padrão' });
-  if (await radioPadrao.count()) await radioPadrao.click();
-  else if (!(await d.getByRole('button', { name: /^Duração/ }).innerText()).includes('Padrão')) throw new Error('duração do áudio não está em Padrão');
-  // até 24/11/2026 a caixa era combobox com option; em 26/11 virou botão "Selecione o idioma" com menuitemradio: aceita os dois
-  const nome = IDIOMAS[cod], caixa = d.getByRole('combobox').or(d.getByRole('button', { name: /^Selecione o idioma/ })).first();
-  if (!(await caixa.innerText()).includes(nome)) {
-    await caixa.click();
-    await p.getByRole('option', { name: nome, exact: true }).or(p.getByRole('menuitemradio', { name: nome, exact: true })).first().click();
-  }
+  await d.getByRole('button', { name: /Gere agora|Gerar mais tarde/ }).first().waitFor({ timeout: 30000 }); // a janela pode demorar a abrir
+  // passos que só confirmam o que o Google já deixa marcado: se a tela mudar, seguem sem travar e deixam nota no log (07/12/2026)
+  const opcional = (passo, f) => f().catch(e => log(`${id}: pulei "${passo}" (a tela do Gemini Notebook mudou?): ${e.message.split('\n')[0]}`));
+  await opcional('Análise detalhada', () => d.getByText('Análise detalhada', { exact: true }).click({ timeout: 5000 }));
+  // até 03/12/2026 a duração era rádio "Padrão"; depois virou botão "Duração Padrão", que já vem em Padrão
+  await opcional('duração Padrão', async () => {
+    const radio = d.getByRole('radio', { name: 'Padrão' });
+    if (await radio.count()) return radio.click({ timeout: 5000 });
+    if (!(await d.getByRole('button', { name: /^Duração/ }).innerText({ timeout: 5000 })).includes('Padrão')) throw new Error('duração não está em Padrão');
+  });
+  // idioma: combobox com option até 24/11/2026, botão "Selecione o idioma" com menuitemradio desde 26/11; procura pelo nome para aguentar a próxima troca
+  const nome = IDIOMAS[cod], caixa = d.getByRole('combobox').or(d.getByRole('button', { name: /idioma/i })).first();
+  // sem a caixa, o português sai mesmo assim (é o idioma da conta); o espanhol não pode sair errado e segue para a conferência abaixo
+  if (cod === 'pt' && !(await caixa.waitFor({ timeout: 5000 }).then(() => true, () => false))) { log(`${id}: caixa de idioma não achada, sigo no idioma da conta (português)`); }
+  else {
+    if (!(await caixa.innerText()).includes(nome)) {
+      await caixa.click();
+      await p.getByRole('option', { name: nome, exact: true }).or(p.getByRole('menuitemradio', { name: nome, exact: true }))
+        .or(p.getByRole('menuitem', { name: nome, exact: true })).or(p.getByText(nome, { exact: true })).last().click();
+    }
   // o botão novo demora a mostrar o idioma escolhido (o menu ainda fecha): espera até 5 s; tira o nome do ícone da seta
   let escolhido = '';
   for (let i = 0; i < 10; i++) {
@@ -164,10 +174,11 @@ async function gerar(p, s, id) {
     await p.waitForTimeout(500);
   }
   if (!escolhido.includes(nome)) throw new Error(`idioma do áudio é "${escolhido}", esperado ${nome}`);
-  if (s.foco?.[cod]) await d.getByLabel('Em quais aspectos os apresentadores de IA devem se concentrar', { exact: false }).fill(s.foco[cod]);
+  }
+  if (s.foco?.[cod]) await opcional('foco do episódio', () => d.getByLabel('Em quais aspectos os apresentadores de IA devem se concentrar', { exact: false }).fill(s.foco[cod], { timeout: 5000 }));
   const gerarJa = d.getByRole('button', { name: 'Gere agora mesmo' });
   // no limite de uso o botão some (fica só "Gerar mais tarde") ou vem desativado
-  if (!(await gerarJa.isVisible({ timeout: 10000 }).catch(() => false)) || !(await gerarJa.isEnabled())) {
+  if (!(await gerarJa.waitFor({ timeout: 10000 }).then(() => true, () => false)) || !(await gerarJa.isEnabled())) {
     await d.getByLabel('Fechar caixa de diálogo').click().catch(() => {});
     return 'limite';
   }
