@@ -146,7 +146,10 @@ async function gerar(p, s, id) {
   await p.locator('[aria-label="Resumo em Áudio"]').first().click();
   const d = p.getByRole('dialog');
   await d.getByText('Análise detalhada', { exact: true }).click();
-  await d.getByRole('radio', { name: 'Padrão' }).click();
+  // até 03/12/2026 a duração era rádio "Padrão"; depois virou botão "Duração Padrão", que já vem em Padrão: aceita os dois
+  const radioPadrao = d.getByRole('radio', { name: 'Padrão' });
+  if (await radioPadrao.count()) await radioPadrao.click();
+  else if (!(await d.getByRole('button', { name: /^Duração/ }).innerText()).includes('Padrão')) throw new Error('duração do áudio não está em Padrão');
   // até 24/11/2026 a caixa era combobox com option; em 26/11 virou botão "Selecione o idioma" com menuitemradio: aceita os dois
   const nome = IDIOMAS[cod], caixa = d.getByRole('combobox').or(d.getByRole('button', { name: /^Selecione o idioma/ })).first();
   if (!(await caixa.innerText()).includes(nome)) {
