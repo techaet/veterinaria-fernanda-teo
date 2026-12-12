@@ -24,17 +24,26 @@
 /* ---------- mesa e pilha ---------- */
 .mesa{position:relative;min-height:0}
 .pilha{position:absolute;inset:2px 10px 40px}
-.cartao{position:absolute;inset:0;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;perspective:1600px;
+.cartao{position:absolute;inset:0;color:#fff;touch-action:pan-y;user-select:none;-webkit-user-select:none;perspective:1600px;
   transform-origin:50% 90%;transition:transform .32s var(--suave);will-change:transform;--sim:0;--nao:0;cursor:grab;border-radius:28px}
-.giro{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s var(--mola)}
+.giro{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.45,.05,.3,1)}
 .cartao.virado .giro{transform:rotateY(180deg)}
 /* iPhone (Safari) ignora o backface-visibility em partes da face que viram camada própria: a face de costas também some, na metade do giro */
-.frente,.verso{transition:visibility 0s linear .35s}
-.cartao.virado .frente,.cartao:not(.virado) .verso{visibility:hidden}
+.frente,.verso{transition:visibility 0s linear .3s}
+.cartao.virado .frente,.cartao:not(.virado) .verso{visibility:hidden;pointer-events:none}
+.cartao.virado{cursor:auto;user-select:text;-webkit-user-select:text}
+/* virado, os cartões de baixo somem (no meio do giro eles apareciam no lugar) e voltam só depois do giro de volta */
+.cartao:not([data-pos="0"]){transition:transform .32s var(--suave),opacity 0s linear .6s}
+.mesa.lendo .cartao:not([data-pos="0"]){opacity:0;transition:transform .32s var(--suave),opacity 0s}
+.mesa.lendo .doca{display:none}
 #app .cartao:focus-visible{outline:3px solid var(--verde);outline-offset:4px}
 .face,.cartao-fecho{position:absolute;inset:0;border-radius:28px;overflow:hidden;background:#0f2a1a;backface-visibility:hidden;-webkit-backface-visibility:hidden;
   box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 30px 60px -28px rgba(2,12,6,.8),0 8px 18px -10px rgba(2,12,6,.45)}
-.verso{transform:rotateY(180deg);background:#12301e;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.verso{transform:rotateY(180deg);background:#12301e;display:grid;grid-template-rows:auto minmax(0,1fr)}
+/* verso igual ao dos artigos e do podcast: barra "Voltar ao cartão" no alto e o conteúdo rolando */
+.verso-barra{display:flex;align-items:center;gap:8px;padding:10px 12px;background:rgba(10,30,18,.96);border-bottom:1px solid rgba(255,255,255,.12)}
+.c-desvirar{border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer}
+.verso-corpo{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .cartao.arrastando{transition:none;cursor:grabbing}
 .cartao[data-pos="1"]{transform:translateY(18px) scale(.95);filter:brightness(.82)}
 .cartao[data-pos="2"]{transform:translateY(34px) scale(.9);filter:brightness(.65)}
@@ -70,11 +79,10 @@ video.fig.ativa{animation:none}
 .dica{font-size:14px;line-height:1.4;opacity:.9;border-left:2px solid var(--verde);padding-left:10px;max-width:34ch}
 
 /* verso: mais fotos da raça e os fatos dela */
-.mosaico{display:grid;gap:3px;padding:3px;grid-template-columns:2fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));min-height:0;overflow:hidden}
+.mosaico{display:grid;gap:3px;padding:3px;grid-template-columns:2fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));aspect-ratio:3/2;overflow:hidden}
 .mosaico img{width:100%;height:100%;max-width:none;object-fit:cover;display:block;border-radius:6px;pointer-events:none}
-.mosaico img:first-child{grid-row:span 2;border-top-left-radius:25px}
-.mosaico img:nth-child(2){border-top-right-radius:25px}
-.verso-info{padding:14px 20px 100px;display:grid;gap:9px}
+.mosaico img:first-child{grid-row:span 2}
+.verso-info{padding:14px 20px 24px;display:grid;gap:9px}
 .verso-info p{margin:0}
 .verso-tit{margin:0;font-family:var(--tit);font-weight:800;font-size:22px;line-height:1.1;color:#fff;display:grid;gap:4px}
 .verso-tit small{font-family:'Inter',sans-serif;font-weight:400;font-size:13px;line-height:1.35;opacity:.8}
