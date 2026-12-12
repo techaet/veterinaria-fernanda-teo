@@ -92,22 +92,22 @@
       const prox = pilha.querySelector('.cartao[data-pos="1"]');
       if (prox) prox.style.transform = '';
     }
-    // O cartão segue o dedo. Virado, ele não arrasta: o verso rola para ler.
+    // O cartão segue o dedo só de lado (para cima e para baixo a página rola). Virado, ele não arrasta: o verso rola para ler.
     function arrastar(el) {
-      let x0 = null, y0 = 0, dx = 0, dy = 0, tA = 0, xA = 0, yA = 0, vx = 0, vy = 0;
-      const ehSim = () => cfg.carimbos && dx > 0 && Math.abs(dx) >= Math.abs(dy);
+      let x0 = null, y0 = 0, dx = 0, dy = 0, tA = 0, xA = 0, vx = 0;
+      const ehSim = () => cfg.carimbos && dx > 0;
       el.addEventListener('pointerdown', e => {
         if (e.button || el.classList.contains('virado') || e.target.closest('button,input,a,label,select') || el.dataset.saindo) return;
-        x0 = e.clientX; y0 = e.clientY; dx = dy = vx = vy = 0; tA = e.timeStamp; xA = e.clientX; yA = e.clientY;
-        el.setPointerCapture(e.pointerId); el.classList.add('arrastando');
+        x0 = e.clientX; y0 = e.clientY; dx = dy = vx = 0; tA = e.timeStamp; xA = e.clientX;
+        el.classList.add('arrastando');
       });
       el.addEventListener('pointermove', e => {
         if (x0 === null) return;
         dx = e.clientX - x0; dy = e.clientY - y0;
-        const d = e.timeStamp - tA; if (d > 0) { vx = (e.clientX - xA) / d; vy = (e.clientY - yA) / d; tA = e.timeStamp; xA = e.clientX; yA = e.clientY; }
-        el.style.transform = `translate(${dx}px, ${dy}px) rotate(${clamp(dx * 0.07, -16, 16)}deg)`;
-        const dist = Math.hypot(dx, dy);
-        el.style.setProperty('--sim', ehSim() ? clamp(dx / 90, 0, 1) : 0);
+        const d = e.timeStamp - tA; if (d > 0) { vx = (e.clientX - xA) / d; tA = e.timeStamp; xA = e.clientX; }
+        el.style.transform = `translateX(${dx}px) rotate(${clamp(dx * 0.07, -16, 16)}deg)`;
+        const dist = Math.abs(dx);
+        el.style.setProperty('--sim', ehSim() ? clamp(dist / 90, 0, 1) : 0);
         el.style.setProperty('--nao', ehSim() ? 0 : clamp(dist / 90, 0, 1));
         const p = clamp(dist / 160, 0, 1), q = pilha.querySelector('.cartao[data-pos="1"]');
         if (q) q.style.transform = `translateY(${16 * (1 - p)}px) scale(${0.95 + 0.05 * p})`;
@@ -115,10 +115,11 @@
       const solta = e => {
         if (x0 === null) return;
         x0 = null; el.classList.remove('arrastando');
-        const dist = Math.hypot(dx, dy), v = Math.hypot(vx, vy);
-        const forte = v > 0.55 && dist > 30 && (vx * dx + vy * dy) > 0;
-        if (dist > el.offsetWidth * 0.32 || forte) return decidir(ehSim(), Math.max(v, 0.6), [dx, dy]);
-        if (dist < 6 && e.type === 'pointerup') virar(el);
+        if (e.type === 'pointercancel') return voltarAoLugar(el);  // a página rolou: o cartão volta e nada é decidido
+        const dist = Math.abs(dx), v = Math.abs(vx);
+        const forte = v > 0.55 && dist > 30 && vx * dx > 0;
+        if (dist > el.offsetWidth * 0.32 || forte) return decidir(ehSim(), Math.max(v, 0.6), [dx, 0.08 * Math.abs(dx)]);
+        if (dist < 6 && Math.abs(dy) < 6) virar(el);
         voltarAoLugar(el);
       };
       el.addEventListener('pointerup', solta); el.addEventListener('pointercancel', solta);
@@ -130,7 +131,7 @@
       if ((e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); virar(el); return; }
       if (el.classList.contains('virado')) return;  // virado, as setas rolam o artigo
       if (e.key === 'ArrowRight') { e.preventDefault(); decidir(!!cfg.carimbos); }
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); decidir(false, 1.2, { ArrowLeft: [-1, 0.08], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); decidir(false); }
     });
     return {
       carregar(itens) { st.itens = itens; st.i = 0; desenhar(); },

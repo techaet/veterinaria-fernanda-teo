@@ -62,12 +62,14 @@ function cartaoHTML(c, pos) {
         </div>
       </div>
       <div class="face verso" aria-hidden="true">
+        <div class="verso-barra"><button type="button" class="c-desvirar"><span aria-hidden="true">↻</span> Voltar ao cartão</button></div>
+        <div class="verso-corpo">
         <div class="mosaico">${mos.map(f => `<img src="${MIDIA + f}" alt="" draggable="false" loading="lazy" width="900" height="1350">`).join('')}</div>
         <div class="verso-info">
           <h3 class="verso-tit">${r.nome} <small>${r.temperamento}</small></h3>
           <ul class="fatos">${FATOS.map(([k, n]) => `<li><b>${n}</b> ${r.fatos[k]}</li>`).join('')}</ul>
           <p class="educativo">Conteúdo educativo: não substitui a consulta.</p>
-          <p class="virar"><span aria-hidden="true">↻</span> Toque para voltar</p>
+        </div>
         </div>
       </div>
     </div>
@@ -81,6 +83,8 @@ function virar(el) {
   else if (el.dataset.rotulo) el.setAttribute('aria-label', el.dataset.rotulo);
   const esconde = (f, x) => x ? f.setAttribute('aria-hidden', 'true') : f.removeAttribute('aria-hidden');
   esconde(el.querySelector('.frente'), v); esconde(el.querySelector('.verso'), !v);
+  $('.mesa').classList.toggle('lendo', v);  // virado, a doca e os cartões de baixo somem (no meio do giro eles apareciam)
+  if (v) el.querySelector('.verso-corpo').scrollTop = 0;
   el.querySelectorAll('.barras i.on').forEach(b => { b.style.animationPlayState = v ? 'paused' : ''; });
 }
 function tocar(el) {  // só o vídeo da figurinha ativa do cartão do topo roda
@@ -95,12 +99,14 @@ function desenhar() {
   if (st.i >= st.deck.length) { st.volta++; montarDeck(); }
   const n = st.deck.length;
   const resto = [0, 1, 2].map(k => st.deck[(st.i + k) % n]).filter((c, k, a) => a.indexOf(c) === k);
+  $('.mesa').classList.remove('lendo');
   $('#pilha').innerHTML = resto.map((c, k) => cartaoHTML(c, k)).reverse().join('');
   $('#contador').textContent = st.deck[st.i].id === 'fecho' ? '' : (st.i + 1) + ' de ' + (n - 1) + (st.volta > 1 ? ' · volta ' + st.volta : '');
   $('#b-guardados').hidden = !st.pegos.length;
   $('#b-guardados').textContent = 'Ver ' + st.pegos.length + (st.pegos.length > 1 ? ' matches' : ' match');
   const el = topo();
   arrastar(el);
+  const dv = el.querySelector('.c-desvirar'); if (dv) dv.onclick = () => { virar(el); el.focus({ preventScroll: true }); };
   el.querySelectorAll('.barras i').forEach(b => b.addEventListener('animationend', () => irFoto(el, 1)));
   tocar(el);
 }
@@ -145,22 +151,23 @@ function voltarAoLugar(el) {
   const prox = $('#pilha .cartao[data-pos="1"]');
   if (prox) prox.style.transform = '';
 }
-// O cartão segue o dedo para qualquer lado. Solto longe ou com força: para a direita = deu match; para os outros lados = passa.
+// O cartão segue o dedo só de lado (para cima e para baixo a página rola). Solto longe ou com força: direita = deu match; esquerda = passa.
+// Virado, ele não arrasta: o verso rola para ler.
 function arrastar(el) {
-  let x0 = null, y0 = 0, dx = 0, dy = 0, tA = 0, xA = 0, yA = 0, vx = 0, vy = 0;
-  const ehSim = () => dx > 0 && Math.abs(dx) >= Math.abs(dy);
+  let x0 = null, y0 = 0, dx = 0, dy = 0, tA = 0, xA = 0, vx = 0;
+  const ehSim = () => dx > 0;
   el.addEventListener('pointerdown', e => {
-    if (e.button || e.target.closest('button,input,a,label,select') || el.dataset.saindo) return;
-    x0 = e.clientX; y0 = e.clientY; dx = dy = vx = vy = 0; tA = e.timeStamp; xA = e.clientX; yA = e.clientY;
-    el.setPointerCapture(e.pointerId); el.classList.add('arrastando');
+    if (e.button || el.classList.contains('virado') || e.target.closest('button,input,a,label,select') || el.dataset.saindo) return;
+    x0 = e.clientX; y0 = e.clientY; dx = dy = vx = 0; tA = e.timeStamp; xA = e.clientX;
+    el.classList.add('arrastando');
   });
   el.addEventListener('pointermove', e => {
     if (x0 === null) return;
     dx = e.clientX - x0; dy = e.clientY - y0;
-    const d = e.timeStamp - tA; if (d > 0) { vx = (e.clientX - xA) / d; vy = (e.clientY - yA) / d; tA = e.timeStamp; xA = e.clientX; yA = e.clientY; }
-    el.style.transform = `translate(${dx}px, ${dy}px) rotate(${clamp(dx * 0.07, -16, 16)}deg)`;
-    const dist = Math.hypot(dx, dy);
-    el.style.setProperty('--sim', ehSim() ? clamp(dx / 90, 0, 1) : 0);
+    const d = e.timeStamp - tA; if (d > 0) { vx = (e.clientX - xA) / d; tA = e.timeStamp; xA = e.clientX; }
+    el.style.transform = `translateX(${dx}px) rotate(${clamp(dx * 0.07, -16, 16)}deg)`;
+    const dist = Math.abs(dx);
+    el.style.setProperty('--sim', ehSim() ? clamp(dist / 90, 0, 1) : 0);
     el.style.setProperty('--nao', ehSim() ? 0 : clamp(dist / 90, 0, 1));
     const p = clamp(dist / 160, 0, 1), q = $('#pilha .cartao[data-pos="1"]');
     if (q) q.style.transform = `translateY(${16 * (1 - p)}px) scale(${0.95 + 0.05 * p})`;
@@ -168,10 +175,11 @@ function arrastar(el) {
   const solta = e => {
     if (x0 === null) return;
     x0 = null; el.classList.remove('arrastando');
-    const dist = Math.hypot(dx, dy), v = Math.hypot(vx, vy);
-    const forte = v > 0.55 && dist > 30 && (vx * dx + vy * dy) > 0;
-    if (dist > el.offsetWidth * 0.32 || forte) return decidir(ehSim(), Math.max(v, 0.6), [dx, dy]);
-    if (dist < 6 && e.type === 'pointerup') virar(el);  // toque vira o cartão; as fotos da frente passam sozinhas
+    if (e.type === 'pointercancel') return voltarAoLugar(el);  // a página rolou: o cartão volta e nada é decidido
+    const dist = Math.abs(dx), v = Math.abs(vx);
+    const forte = v > 0.55 && dist > 30 && vx * dx > 0;
+    if (dist > el.offsetWidth * 0.32 || forte) return decidir(ehSim(), Math.max(v, 0.6), [dx, 0.08 * Math.abs(dx)]);
+    if (dist < 6 && Math.abs(dy) < 6) virar(el);  // toque vira o cartão; as fotos da frente passam sozinhas
     voltarAoLugar(el);
   };
   el.addEventListener('pointerup', solta); el.addEventListener('pointercancel', solta);
@@ -225,9 +233,12 @@ $('#b-guardados').onclick = abrirMatches;
 $('#b-agendar').onclick = () => evento('agendar');
 document.addEventListener('keydown', e => {
   if ($('#t-pilha').hidden || (e.target.closest && e.target.closest('input,select,textarea,button,a'))) return;
+  const t = topo(), virado = t && t.classList.contains('virado');
+  if (e.key === 'Escape' && virado) { e.preventDefault(); virar(t); return; }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target === t) { e.preventDefault(); virar(t); return; }
+  if (virado) return;  // virado, as setas rolam o verso
   if (e.key === 'ArrowRight') { e.preventDefault(); decidir(true); }
-  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); decidir(false, 1.2, { ArrowLeft: [-1, 0.08], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]); }
-  if ((e.key === 'Enter' || e.key === ' ') && e.target === topo()) { e.preventDefault(); virar(topo()); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); decidir(false); }
 });
 fetch('racas.json').then(r => r.json()).then(d => {
   RACA = Object.fromEntries(d.racas.map(r => [r.id, r]));
