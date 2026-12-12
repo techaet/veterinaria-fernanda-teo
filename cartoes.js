@@ -254,7 +254,7 @@
       if (!sim) { contar(); return pilha.topo() && pilha.topo().focus({ preventScroll: true }); }
       painel.querySelector('ul').innerHTML = salvos.length ? salvos.map(s => `<li><img src="${h(s.img)}" alt="" width="56" height="56">
         <a href="${h(s.href)}">${h(s.titulo)}</a><button type="button" class="c-tirar" data-tirar="${h(s.href)}" aria-label="Tirar de Para ler: ${h(s.titulo)}">×</button></li>`).join('')
-        : '<li class="c-vazio">Nada guardado ainda. Arraste para a direita os artigos que quer ler depois.</li>';
+        : '<li class="c-vazio">Nada guardado ainda. Toque no marcador dos artigos que quer ler depois.</li>';
       painel.focus({ preventScroll: true });
       raiz.scrollIntoView({ block: 'start', behavior: calmo() ? 'auto' : 'smooth' });
     }
