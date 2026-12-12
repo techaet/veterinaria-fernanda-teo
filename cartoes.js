@@ -159,7 +159,8 @@
   function seletor(raiz, aoMudar) {
     const CH = 'fernanda_visualizacao', barra = document.createElement('div');
     barra.className = 'c-modos'; barra.setAttribute('role', 'group'); barra.setAttribute('aria-label', 'Forma de ver');
-    barra.innerHTML = '<button type="button" data-modo="cartoes">Cartões</button><button type="button" data-modo="lista">Lista</button>';
+    barra.innerHTML = '<button type="button" data-modo="cartoes" aria-label="Ver em cartões" title="Cartões"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="6" y="3" width="12" height="15" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h10"/></svg></button>'
+      + '<button type="button" data-modo="lista" aria-label="Ver em lista" title="Lista"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></button>';
     document.querySelector('.blog-hero-copy').append(barra);
     const aplicar = m => {
       corpo.classList.toggle('modo-cartoes', m === 'cartoes');

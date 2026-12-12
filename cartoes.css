@@ -4,14 +4,17 @@
 .modo-cartoes #lista-artigos,.modo-cartoes .blog-destaques,.modo-cartoes .podcast-lista,.modo-cartoes .blog-intro,.modo-cartoes .blog-lista-titulo,
 .modo-cartoes .blog-eyebrow,.modo-cartoes .blog-hero-copy p,.modo-cartoes .blog-hero-media{display:none}
 .modo-cartoes .blog-hero{padding:96px 0 0}
-.modo-cartoes .blog-hero h1{font-size:1.1rem;line-height:1.3;margin:0 0 10px}
+/* no modo cartões, título e seletor dividem a mesma linha */
+.modo-cartoes .blog-hero-copy{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.modo-cartoes .blog-hero h1{flex:1;font-size:1.1rem;line-height:1.3;margin:0}
 .modo-cartoes .blog-hero-grid{gap:0}
 .modo-cartoes .blog-main{padding-top:14px}
 .modo-cartoes .tema-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 6px;padding:0 16px 4px;scrollbar-width:none}
 .modo-cartoes .tema-chip{flex:none}
 /* seletor Cartões | Lista */
-.c-modos{display:inline-flex;gap:4px;padding:4px;margin-top:4px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
-.c-modos button{border:0;border-radius:99px;padding:8px 18px;background:transparent;color:#F1F6F1;font:600 14px/1 'Inter',sans-serif;cursor:pointer}
+.c-modos{flex:none;display:inline-flex;gap:2px;padding:3px;margin-top:14px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.modo-cartoes .c-modos{margin-top:0}
+.c-modos button{display:grid;place-items:center;width:38px;height:34px;border:0;border-radius:99px;padding:0;background:transparent;color:#F1F6F1;cursor:pointer}
 .c-modos button[aria-pressed="true"]{background:#A5D6A7;color:#0C2215}
 .c-modos button:focus-visible{outline:2px solid #A5D6A7;outline-offset:2px}
 .cartoes{--noite:#0C2215;--verde:#A5D6A7;--laranja:#FF8A3D;--mola:cubic-bezier(.34,1.56,.64,1);--suave:cubic-bezier(.16,1,.3,1);--tit:'Poppins',sans-serif;
@@ -21,7 +24,7 @@
 .cartoes button{font:inherit;color:inherit}
 .cartoes :focus-visible{outline:2px solid var(--verde);outline-offset:3px}
 
-.c-mesa{position:relative;height:max(440px,min(680px,calc(100svh - 270px)))}  /* o cartão inteiro cabe na tela, abaixo do seletor e dos temas */
+.c-mesa{position:relative;height:max(440px,min(680px,calc(100svh - 225px)))}  /* o cartão inteiro cabe na tela, abaixo do seletor e dos temas */
 .c-pilha{position:absolute;inset:2px 6px 28px}
 .cartoes .cartao{position:absolute;inset:0;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;perspective:1600px;
   transform-origin:50% 90%;transition:transform .32s var(--suave);will-change:transform;--sim:0;--nao:0;cursor:grab;border-radius:28px}
