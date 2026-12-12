@@ -50,7 +50,8 @@
       pilha.innerHTML = resto.map((x, k) => cartaoHTML(st.itens[x], k)).reverse().join('');
       const el = topo();
       arrastar(el);
-      el.querySelector('.c-desvirar').onclick = () => { virar(el); el.focus({ preventScroll: true }); };
+      // no verso, um toque em qualquer lugar (fora de link e botão, e sem texto selecionado) volta para a frente
+      el.querySelector('.verso').onclick = e => { if (e.target.closest('a,input,select,label,button:not(.c-desvirar),audio') || String(getSelection())) return; virar(el); el.focus({ preventScroll: true }); };
       cfg.aoTopo(st.itens[st.i], el, st.i, n);
     }
     function virar(el) {

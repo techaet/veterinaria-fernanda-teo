@@ -106,7 +106,9 @@ function desenhar() {
   $('#b-guardados').textContent = 'Ver ' + st.pegos.length + (st.pegos.length > 1 ? ' matches' : ' match');
   const el = topo();
   arrastar(el);
-  const dv = el.querySelector('.c-desvirar'); if (dv) dv.onclick = () => { virar(el); el.focus({ preventScroll: true }); };
+  // no verso, um toque em qualquer lugar (fora de link e botão, e sem texto selecionado) volta para a frente
+  const vs = el.querySelector('.verso');
+  if (vs) vs.onclick = e => { if (e.target.closest('a,input,select,label') || String(getSelection())) return; virar(el); el.focus({ preventScroll: true }); };
   el.querySelectorAll('.barras i').forEach(b => b.addEventListener('animationend', () => irFoto(el, 1)));
   tocar(el);
 }
