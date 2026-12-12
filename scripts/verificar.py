@@ -26,7 +26,7 @@ def texto_visivel(s):
     return html.unescape(re.sub(r"<[^>]+>", " ", s))
 
 paginas = [p for p in RAIZ.glob("**/*.html")
-           if not any(x in p.parts for x in ("incorporacao-agenda-vet", ".git", ".claude", "node_modules", "pagefind", "scripts"))
+           if not any(x in p.relative_to(RAIZ).parts for x in ("incorporacao-agenda-vet", ".git", ".claude", "node_modules", "pagefind", "scripts"))
            and not p.name.startswith("google")]
 artigos = sorted(RAIZ.glob("blog/*/index.html"))
 sitemap = (RAIZ / "sitemap.xml").read_text(encoding="utf-8")
