@@ -23,6 +23,8 @@ Arquivos internos (este, `regras-compliance.md`, `scripts/`, `.claude/`, `incorp
 | `index.html`, `style.css`, `script.js` | Home + estilos/JS globais (usados por todas as páginas) |
 | `floresta.css` | Visual "Floresta noturna" (vidro fosco, fundo escuro) por cima do `style.css`. O `sincronizar.py` põe o link e `class="tema-floresta"` no `<body>` de toda página com menu. Iscas, kit e guia (sem menu, para imprimir) ficam claros |
 | `agendar/` | Agenda online via iframe do TechVet (`www.tech.vet.br`, na VPS da AET desde 24/11/2026; antes era o Manus). Sem botão flutuante de WhatsApp nesta página |
+| `racas/` | "Deu Match!": raças de cães e gatos em cartões de arrastar (direita = match). Textos, fotos e frases em `racas/racas.json`; `racas.js`/`racas.css` montam os cartões. Fotos e vídeos em `images/racas/`, originais no HD (`AET/fernanda-teo/imagens/originais/2026/2026-12-12_racas/`, com `fontes.json`). O `sincronizar.py` escreve a lista das raças em HTML no fim da página (para a busca). Texto de raça novo ou mudado precisa do ok da Dra. Fernanda |
+| `cartoes.js`, `cartoes.css` | Cartões no celular (até 720px) em `/blog/` e `/podcast/`: começam em cartões, com seletor Cartões/Lista (escolha guardada no aparelho). Montados a partir da lista que já está na página: artigo novo ou episódio novo entra sozinho. Blog: toque lê o artigo inteiro no verso, direita guarda em "Para ler". Podcast: pilha com player |
 | `blog/index.html` | Lista de artigos (cards, do mais novo para o mais antigo) |
 | `blog/<slug>/index.html` | Um artigo por pasta |
 | `blog/assets/<slug>.webp` | Imagem de capa do artigo (também é o og:image) |
