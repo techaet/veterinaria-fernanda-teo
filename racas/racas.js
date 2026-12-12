@@ -24,9 +24,11 @@ function figurinhas(c) {  // as figurinhas do cartão; a ordem gira a cada volta
   const r = (st.volta - 1) % c.midia.length;
   return c.midia.slice(r).concat(c.midia.slice(0, r));
 }
+// Fisher-Yates: a cada visita (e a cada volta) os cartões vêm em outra ordem
+const embaralhar = l => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
 function montarDeck() {
   const l = CARTOES.filter(c => !st.fora.has(c.id) && (!st.especie || RACA[c.raca].especie === st.especie));
-  st.deck = [...l, { id: 'fecho' }];  // no fim de cada volta, "Não achou a sua?"; depois a pilha recomeça
+  st.deck = [...embaralhar(l), { id: 'fecho' }];  // no fim de cada volta, "Não achou a sua?"; depois a pilha recomeça
   st.i = 0;
 }
 const carimbos = () => '<span class="carimbo c-sim" aria-hidden="true">Deu match!</span><span class="carimbo c-nao" aria-hidden="true">Outra hora</span>';
