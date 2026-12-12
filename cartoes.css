@@ -116,3 +116,6 @@
   .cartoes .cartao,.cartoes .giro{transition:none}
   .cartoes .capa,.ver-lista.pulo{animation:none}
 }
+
+/* virado, tocar no verso volta para a frente (o iPhone só manda o toque com cursor de clique) */
+.cartoes .cartao.virado .verso{cursor:pointer}

@@ -183,3 +183,6 @@ video.fig.ativa{animation:none}
   .tela-match{grid-column:2;min-height:0}
 }
 @media (prefers-reduced-motion:reduce){#app *,#app *::before,#app *::after{animation:none!important;transition:none!important}}
+
+/* virado, tocar no verso volta para a frente (o iPhone só manda o toque com cursor de clique) */
+.cartao.virado .verso{cursor:pointer}
