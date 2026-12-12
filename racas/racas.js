@@ -195,7 +195,7 @@ function atualizarMatch() {
         <span class="item-cuidado">${r.fatos.pelagem}</span><span class="item-cuidado">${r.fatos.consulta}</span>
         ${r.artigo ? `<a href="${r.artigo.url}">Leia: ${r.artigo.titulo}</a>` : ''}</span>
       <button type="button" class="tirar" data-tirar="${id}" aria-label="Tirar dos matches: ${r.nome}">×</button></li>`;
-  }).join('') : '<li class="vazio">Nenhum match ainda. Volte aos cartões e arraste para a direita os que combinam.</li>';
+  }).join('') : '<li class="vazio">Nenhum match ainda. Volte aos cartões e dê match nos que combinam.</li>';
 }
 function abrirMatches() {
   atualizarMatch();
