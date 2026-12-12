@@ -24,8 +24,8 @@
 
   // ---------- a pilha (comum aos dois) ----------
   function Pilha(raiz, cfg) {
-    const st = { itens: [], i: 0, mexeu: false };
-    const pilha = raiz.querySelector('.c-pilha'), dedo = raiz.querySelector('.c-dedo'), voz = raiz.querySelector('.c-voz');
+    const st = { itens: [], i: 0 };
+    const pilha = raiz.querySelector('.c-pilha'), voz = raiz.querySelector('.c-voz');
     const topo = () => pilha.querySelector('.cartao[data-pos="0"]');
     const anunciar = s => { voz.textContent = ''; setTimeout(() => { voz.textContent = s; }, 30); };
     const carimbos = cfg.carimbos ? `<span class="carimbo c-sim" aria-hidden="true">${cfg.carimbos[0]}</span><span class="carimbo c-nao" aria-hidden="true">${cfg.carimbos[1]}</span>` : '';
@@ -52,7 +52,6 @@
       arrastar(el);
       el.querySelector('.c-desvirar').onclick = () => { virar(el); el.focus({ preventScroll: true }); };
       cfg.aoTopo(st.itens[st.i], el, st.i, n);
-      if (!st.mexeu) ensinar(el);
     }
     function virar(el) {
       if (!el) return;
@@ -68,7 +67,6 @@
     function decidir(sim, v = 1.2, rumo = null) {
       const it = st.itens[st.i], el = topo();
       if (!it || !el || el.dataset.saindo) return;
-      aprendeu();
       el.dataset.saindo = '1';
       el.style.setProperty('--sim', sim ? 1 : 0); el.style.setProperty('--nao', sim ? 0 : 1);
       const [rx, ry] = rumo || [sim ? 1 : -1, 0.08], len = Math.hypot(rx, ry) || 1, ux = rx / len, uy = ry / len;
@@ -101,7 +99,7 @@
       el.addEventListener('pointerdown', e => {
         if (e.button || el.classList.contains('virado') || e.target.closest('button,input,a,label,select') || el.dataset.saindo) return;
         x0 = e.clientX; y0 = e.clientY; dx = dy = vx = vy = 0; tA = e.timeStamp; xA = e.clientX; yA = e.clientY;
-        el.setPointerCapture(e.pointerId); el.classList.add('arrastando'); aprendeu();
+        el.setPointerCapture(e.pointerId); el.classList.add('arrastando');
       });
       el.addEventListener('pointermove', e => {
         if (x0 === null) return;
@@ -125,37 +123,6 @@
       };
       el.addEventListener('pointerup', solta); el.addEventListener('pointercancel', solta);
     }
-    // Demonstração: um dedo arrasta o 1º cartão para os lados até a pessoa mexer.
-    let demo = null;
-    function ensinar(el) {
-      dedo.hidden = false;
-      if (calmo()) return;
-      clearTimeout(demo);
-      const ida = 'translate(84px,8px) rotate(6deg)', volta = 'translate(-76px,8px) rotate(-5.5deg)';
-      const passo = () => {
-        if (st.mexeu || el !== topo()) return;
-        const o = { duration: 2800, easing: 'cubic-bezier(.45,0,.2,1)' };
-        el.animate([{ offset: 0, transform: 'none' }, { offset: .28, transform: ida }, { offset: .44, transform: ida }, { offset: .6, transform: 'none' },
-          { offset: .8, transform: volta }, { offset: .9, transform: volta }, { offset: 1, transform: 'none' }], o);
-        if (cfg.carimbos) {
-          el.querySelector('.c-sim').animate([{ opacity: 0 }, { opacity: 1, offset: .28 }, { opacity: 1, offset: .44 }, { opacity: 0, offset: .58 }, { opacity: 0 }], o);
-          el.querySelector('.c-nao').animate([{ opacity: 0 }, { opacity: 0, offset: .62 }, { opacity: 1, offset: .8 }, { opacity: 1, offset: .9 }, { opacity: 0 }], o);
-        }
-        dedo.animate([{ offset: 0, opacity: 0, transform: 'translate(0,0) scale(1.15)' }, { offset: .06, opacity: 1, transform: 'translate(0,0) scale(1)' },
-          { offset: .28, transform: 'translate(84px,8px)' }, { offset: .44, transform: 'translate(84px,8px)' }, { offset: .6, transform: 'translate(0,0)' },
-          { offset: .8, transform: 'translate(-76px,8px)' }, { offset: .9, opacity: 1, transform: 'translate(-76px,8px)' }, { offset: 1, opacity: 0, transform: 'translate(0,0) scale(1.15)' }], o);
-        demo = setTimeout(passo, 4600);
-      };
-      demo = setTimeout(passo, 700);
-    }
-    function aprendeu() {
-      if (st.mexeu) return;
-      st.mexeu = true; clearTimeout(demo);
-      const el = topo();
-      if (el) { el.getAnimations().forEach(a => a.cancel()); el.querySelectorAll('.carimbo').forEach(c => c.getAnimations().forEach(a => a.cancel())); }
-      dedo.hidden = true;
-      raiz.classList.add('aprendeu');
-    }
     raiz.addEventListener('keydown', e => {
       const el = topo();
       if (e.target !== el) return;
@@ -168,7 +135,7 @@
     return {
       carregar(itens) { st.itens = itens; st.i = 0; desenhar(); },
       decidir, topo,
-      ir(d) { aprendeu(); st.i += d; desenhar(); },
+      ir(d) { st.i += d; desenhar(); },
     };
   }
 
@@ -180,7 +147,7 @@
     const s = document.createElement('section');
     s.className = 'cartoes c-' + modo;
     s.setAttribute('aria-label', rotulo);
-    s.innerHTML = `<div class="c-mesa"><div class="c-pilha"></div><div class="c-dedo" aria-hidden="true" hidden><i></i></div><div class="c-doca">${doca}</div></div>
+    s.innerHTML = `<div class="c-mesa"><div class="c-pilha"></div><div class="c-doca">${doca}</div></div>
       <p class="sr-only c-voz" aria-live="polite"></p>`;
     antes.before(s);
     corpo.classList.add('modo-cartoes');
@@ -194,7 +161,7 @@
     const lista = document.getElementById('lista-artigos');
     const raiz = montarRaiz(lista, 'Artigos em cartões',
       `<button type="button" class="redondo r-nao" aria-label="Outra hora">${IC.nao}</button>
-       <p class="doca-meio"><span class="dica-dedo">Toque para ler · direita guarda</span><button type="button" class="ver-lista" hidden></button><span class="c-contador"></span></p>
+       <p class="doca-meio"><button type="button" class="ver-lista" hidden></button><span class="c-contador"></span></p>
        <button type="button" class="redondo r-sim" aria-label="Guardar para ler">${IC.guardar}</button>`);
     const painel = document.createElement('div');
     painel.className = 'c-lista'; painel.hidden = true; painel.tabIndex = -1;

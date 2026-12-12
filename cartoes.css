@@ -63,11 +63,6 @@
 .c-ep .pp-trecho{margin:0;font-size:16px;line-height:1.55}
 .c-educativo{font-size:12px;opacity:.75;margin:0}
 
-/* dedo que ensina */
-.c-dedo{position:absolute;left:50%;top:42%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;z-index:6;pointer-events:none;
-  background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.9);box-shadow:0 6px 20px rgba(0,0,0,.35);opacity:0}
-.c-dedo i{position:absolute;inset:17px;border-radius:50%;background:#fff}
-
 /* doca */
 .c-doca{position:absolute;left:0;right:0;bottom:46px;z-index:5;display:flex;align-items:center;justify-content:center;gap:14px;pointer-events:none}
 .cartoes.lendo .c-doca{display:none}
@@ -77,8 +72,6 @@
 .r-sim,.r-play{width:66px;height:66px;background:var(--verde);color:var(--noite)!important;box-shadow:0 12px 28px -8px rgba(165,214,167,.55)}
 .r-pulo{width:50px;height:50px;background:rgba(255,255,255,.16);color:#fff!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .doca-meio{margin:0;width:140px;text-align:center;color:#fff;font-size:12px;line-height:1.3;display:grid;gap:3px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
-.dica-dedo{font-weight:600}
-.cartoes.aprendeu .dica-dedo{display:none}
 .c-contador{opacity:.75}
 .ver-lista{pointer-events:auto;justify-self:center;border:0;border-radius:99px;background:var(--verde);color:var(--noite)!important;font-weight:700;font-size:13px;padding:7px 14px;cursor:pointer;text-shadow:none}
 .ver-lista.pulo{animation:c-pulo .6s var(--mola)}
