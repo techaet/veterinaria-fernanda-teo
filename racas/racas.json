@@ -1,0 +1,1690 @@
+{
+ "especies": {
+  "cao": "Cão",
+  "gato": "Gato"
+ },
+ "fatos": [
+  [
+   "porte",
+   "Porte e peso"
+  ],
+  [
+   "energia",
+   "Energia"
+  ],
+  [
+   "pelagem",
+   "Pelagem"
+  ],
+  [
+   "convivencia",
+   "Convivência"
+  ],
+  [
+   "consulta",
+   "Na consulta"
+  ]
+ ],
+ "racas": [
+  {
+   "id": "shih-tzu",
+   "nome": "Shih Tzu",
+   "especie": "cao",
+   "porte": "Pequeno",
+   "pelo": "Pelo longo",
+   "temperamento": "Companheiro de colo, calmo e muito apegado à família.",
+   "fatos": {
+    "porte": "Pequeno, de 4,5 a 8 kg.",
+    "energia": "Moderada: passeios curtos e brincadeiras em casa bastam.",
+    "pelagem": "Longa e sedosa; escovação diária ou tosa curtinha.",
+    "convivencia": "Ótimo com crianças e outros pets; vive bem em apartamento.",
+    "consulta": "Olhos, pele, dentes e respiração nos dias quentes."
+   },
+   "artigo": {
+    "url": "/blog/caes-focinho-curto-calor-verao/",
+    "titulo": "Cão de focinho curto no verão"
+   }
+  },
+  {
+   "id": "spitz-alemao",
+   "nome": "Spitz Alemão",
+   "especie": "cao",
+   "porte": "Pequeno",
+   "pelo": "Pelo longo",
+   "temperamento": "Também chamado de Lulu da Pomerânia: esperto, alerta e cheio de personalidade.",
+   "fatos": {
+    "porte": "Pequeno, de 2 a 3,5 kg no tipo anão.",
+    "energia": "Alta para o tamanho: adora brincar e aprender truques.",
+    "pelagem": "Dupla e volumosa; escovação de 2 a 3 vezes por semana.",
+    "convivencia": "Apegado à família; se adapta bem a apartamento.",
+    "consulta": "Dentes, joelhos, pele e pelagem, e o peso certinho."
+   },
+   "artigo": {
+    "url": "/blog/alteracoes-pele-pelo-avaliacao-veterinaria/",
+    "titulo": "Alterações na pele e no pelo do pet"
+   }
+  },
+  {
+   "id": "yorkshire",
+   "nome": "Yorkshire Terrier",
+   "especie": "cao",
+   "porte": "Pequeno",
+   "pelo": "Pelo longo",
+   "temperamento": "Corajoso, carinhoso e sempre atento ao que acontece em casa.",
+   "fatos": {
+    "porte": "Pequeno, até cerca de 3,2 kg.",
+    "energia": "Alta: passeios diários e brincadeiras de buscar.",
+    "pelagem": "Fina e longa, parecida com cabelo; escovação diária.",
+    "convivencia": "Muito apegado ao tutor; ótimo para apartamento.",
+    "consulta": "Dentes, joelhos e peso, com atenção à escovação dental."
+   },
+   "artigo": {
+    "url": "/blog/saude-bucal-caes-gatos-tartaro-escovacao/",
+    "titulo": "Saúde bucal de cães e gatos"
+   }
+  },
+  {
+   "id": "buldogue-frances",
+   "nome": "Buldogue Francês",
+   "especie": "cao",
+   "porte": "Pequeno",
+   "pelo": "Pelo curto",
+   "temperamento": "Brincalhão, afetuoso e cheio de caras e bocas.",
+   "fatos": {
+    "porte": "Pequeno e robusto, de 8 a 14 kg.",
+    "energia": "Moderada: passeios nas horas frescas e muita soneca.",
+    "pelagem": "Curta; escovação semanal e limpeza das dobrinhas.",
+    "convivencia": "Carinhoso com todos; se dá muito bem em apartamento.",
+    "consulta": "Respiração, pele e dobrinhas, peso e conforto no calor."
+   },
+   "artigo": {
+    "url": "/blog/caes-focinho-curto-calor-verao/",
+    "titulo": "Cão de focinho curto no verão"
+   }
+  },
+  {
+   "id": "golden-retriever",
+   "nome": "Golden Retriever",
+   "especie": "cao",
+   "porte": "Grande",
+   "pelo": "Pelo longo",
+   "temperamento": "Dócil, alegre e amigo de todo mundo.",
+   "fatos": {
+    "porte": "Grande, de 25 a 34 kg.",
+    "energia": "Alta: precisa de passeio, brincadeira e, se puder, água.",
+    "pelagem": "Longa e dupla; escovação de 2 a 3 vezes por semana.",
+    "convivencia": "Paciente com crianças e outros pets; pede espaço e companhia.",
+    "consulta": "Peso, pele e ouvidos, articulações e exames de rotina."
+   },
+   "artigo": {
+    "url": "/blog/peso-ideal-caes-gatos-condicao-corporal/",
+    "titulo": "Peso ideal de cães e gatos"
+   }
+  },
+  {
+   "id": "labrador",
+   "nome": "Labrador Retriever",
+   "especie": "cao",
+   "porte": "Grande",
+   "pelo": "Pelo curto",
+   "temperamento": "Animado, companheiro e sempre pronto para brincar.",
+   "fatos": {
+    "porte": "Grande, de 25 a 36 kg.",
+    "energia": "Alta: adora correr, nadar e buscar bolinha.",
+    "pelagem": "Curta e densa; escovação semanal.",
+    "convivencia": "Ótimo com crianças e outros pets; gosta de espaço.",
+    "consulta": "Peso e alimentação, ouvidos, pele e articulações."
+   },
+   "artigo": {
+    "url": "/blog/cachorro-na-praia-cuidados-verao-florianopolis/",
+    "titulo": "Cachorro na praia em Florianópolis"
+   }
+  },
+  {
+   "id": "pug",
+   "nome": "Pug",
+   "especie": "cao",
+   "porte": "Pequeno",
+   "pelo": "Pelo curto",
+   "temperamento": "Bem-humorado, tranquilo e companheiro inseparável.",
+   "fatos": {
+    "porte": "Pequeno e compacto, de 6 a 8 kg.",
+    "energia": "Baixa a moderada: passeios curtos nas horas frescas.",
+    "pelagem": "Curta, com troca de pelo; escovação semanal e dobrinhas limpas.",
+    "convivencia": "Dócil com crianças e idosos; ideal para apartamento.",
+    "consulta": "Respiração, olhos, pele das dobrinhas e peso."
+   },
+   "artigo": {
+    "url": "/blog/caes-focinho-curto-calor-verao/",
+    "titulo": "Cão de focinho curto no verão"
+   }
+  },
+  {
+   "id": "poodle",
+   "nome": "Poodle",
+   "especie": "cao",
+   "porte": "Vários portes",
+   "pelo": "Pelo cacheado",
+   "temperamento": "Inteligente, ativo e muito ligado à família.",
+   "fatos": {
+    "porte": "Do toy (cerca de 3 kg) ao grande (mais de 20 kg).",
+    "energia": "Alta: gosta de aprender, brincar e passear todo dia.",
+    "pelagem": "Cacheada, solta pouco pelo; escovação frequente e tosa regular.",
+    "convivencia": "Sociável com crianças e pets; se adapta a casa ou apartamento.",
+    "consulta": "Dentes, ouvidos, pele e a visão ao longo dos anos."
+   },
+   "artigo": {
+    "url": "/blog/saude-bucal-caes-gatos-tartaro-escovacao/",
+    "titulo": "Saúde bucal de cães e gatos"
+   }
+  },
+  {
+   "id": "maltes",
+   "nome": "Maltês",
+   "especie": "cao",
+   "porte": "Pequeno",
+   "pelo": "Pelo longo",
+   "temperamento": "Doce, alegre e feito para a companhia.",
+   "fatos": {
+    "porte": "Pequeno, de 3 a 4 kg.",
+    "energia": "Moderada: brincadeiras em casa e passeios curtos.",
+    "pelagem": "Longa e branca; escovação diária e cuidado com a área dos olhos.",
+    "convivencia": "Carinhoso e apegado; excelente para apartamento.",
+    "consulta": "Dentes, olhos, pele e joelhos."
+   },
+   "artigo": {
+    "url": "/blog/saude-bucal-caes-gatos-tartaro-escovacao/",
+    "titulo": "Saúde bucal de cães e gatos"
+   }
+  },
+  {
+   "id": "lhasa-apso",
+   "nome": "Lhasa Apso",
+   "especie": "cao",
+   "porte": "Pequeno",
+   "pelo": "Pelo longo",
+   "temperamento": "Independente, leal e um ótimo vigia da casa.",
+   "fatos": {
+    "porte": "Pequeno, de 5 a 8 kg.",
+    "energia": "Moderada: passeios diários tranquilos.",
+    "pelagem": "Longa e densa; escovação diária ou tosa higiênica.",
+    "convivencia": "Fiel à família, reservado com estranhos; vive bem em apartamento.",
+    "consulta": "Olhos, pele, ouvidos e dentes."
+   },
+   "artigo": {
+    "url": "/blog/alteracoes-pele-pelo-avaliacao-veterinaria/",
+    "titulo": "Alterações na pele e no pelo do pet"
+   }
+  },
+  {
+   "id": "dachshund",
+   "nome": "Dachshund",
+   "especie": "cao",
+   "porte": "Pequeno",
+   "pelo": "Pelo curto ou longo",
+   "temperamento": "O famoso salsicha: curioso, valente e muito divertido.",
+   "fatos": {
+    "porte": "Pequeno e comprido; até cerca de 9 kg no tamanho padrão.",
+    "energia": "Moderada a alta: adora farejar e explorar.",
+    "pelagem": "Curta, longa ou dura; escovação semanal.",
+    "convivencia": "Apegado à família; rampas e colo ajudam a poupar a coluna.",
+    "consulta": "Coluna, peso, dentes e o jeito certo de subir e descer."
+   },
+   "artigo": {
+    "url": "/blog/peso-ideal-caes-gatos-condicao-corporal/",
+    "titulo": "Peso ideal de cães e gatos"
+   }
+  },
+  {
+   "id": "pinscher",
+   "nome": "Pinscher Miniatura",
+   "especie": "cao",
+   "porte": "Pequeno",
+   "pelo": "Pelo curto",
+   "temperamento": "Esperto, ágil e cheio de atitude.",
+   "fatos": {
+    "porte": "Pequeno, de 4 a 6 kg.",
+    "energia": "Alta: sempre alerta e pronto para brincar.",
+    "pelagem": "Curta e lisa; escovação semanal e roupinha nos dias frios.",
+    "convivencia": "Muito ligado ao tutor; ótimo para apartamento.",
+    "consulta": "Dentes, joelhos, pele e peso."
+   },
+   "artigo": {
+    "url": "/blog/saude-bucal-caes-gatos-tartaro-escovacao/",
+    "titulo": "Saúde bucal de cães e gatos"
+   }
+  },
+  {
+   "id": "border-collie",
+   "nome": "Border Collie",
+   "especie": "cao",
+   "porte": "Médio",
+   "pelo": "Pelo médio",
+   "temperamento": "Inteligentíssimo, focado e incansável.",
+   "fatos": {
+    "porte": "Médio, de 12 a 20 kg.",
+    "energia": "Muito alta: precisa de exercício e desafios para a cabeça.",
+    "pelagem": "Média e dupla; escovação de 2 a 3 vezes por semana.",
+    "convivencia": "Ama atividades com a família; ideal para quem tem espaço e tempo.",
+    "consulta": "Articulações, olhos, peso e a rotina de exercícios."
+   },
+   "artigo": {
+    "url": "/blog/brincar-com-o-cao-convite-e-vinculo/",
+    "titulo": "Brincar com o cão"
+   }
+  },
+  {
+   "id": "pastor-alemao",
+   "nome": "Pastor Alemão",
+   "especie": "cao",
+   "porte": "Grande",
+   "pelo": "Pelo médio",
+   "temperamento": "Leal, confiante e muito dedicado à família.",
+   "fatos": {
+    "porte": "Grande, de 22 a 40 kg.",
+    "energia": "Alta: gosta de exercício, treino e tarefas.",
+    "pelagem": "Média e dupla, com troca intensa; escovação frequente.",
+    "convivencia": "Protetor e companheiro; se dá bem com espaço e rotina.",
+    "consulta": "Articulações e mobilidade, pele, digestão e peso."
+   },
+   "artigo": {
+    "url": "/blog/passeios-trilhas-dunas-ilha-caes-cuidados/",
+    "titulo": "Trilhas, dunas e passeios na Ilha"
+   }
+  },
+  {
+   "id": "schnauzer",
+   "nome": "Schnauzer Miniatura",
+   "especie": "cao",
+   "porte": "Pequeno",
+   "pelo": "Pelo duro",
+   "temperamento": "Alegre, esperto e companheiro de toda hora.",
+   "fatos": {
+    "porte": "Pequeno, de 4 a 8 kg.",
+    "energia": "Moderada a alta: passeios e brincadeiras diárias.",
+    "pelagem": "Dura, solta pouco pelo; tosa regular e barba limpa.",
+    "convivencia": "Sociável e bom vigia; vive bem em apartamento.",
+    "consulta": "Peso e alimentação, dentes, pele e exames de rotina."
+   },
+   "artigo": {
+    "url": "/blog/alteracoes-pele-pelo-avaliacao-veterinaria/",
+    "titulo": "Alterações na pele e no pelo do pet"
+   }
+  },
+  {
+   "id": "beagle",
+   "nome": "Beagle",
+   "especie": "cao",
+   "porte": "Médio",
+   "pelo": "Pelo curto",
+   "temperamento": "Alegre, curioso e guiado pelo faro.",
+   "fatos": {
+    "porte": "Pequeno a médio, de 9 a 14 kg.",
+    "energia": "Alta: passeios longos com tempo para farejar.",
+    "pelagem": "Curta; escovação semanal e orelhas sempre limpas.",
+    "convivencia": "Adora crianças e outros cães; gosta de companhia.",
+    "consulta": "Peso e alimentação, ouvidos e pele."
+   },
+   "artigo": {
+    "url": "/blog/peso-ideal-caes-gatos-condicao-corporal/",
+    "titulo": "Peso ideal de cães e gatos"
+   }
+  },
+  {
+   "id": "chihuahua",
+   "nome": "Chihuahua",
+   "especie": "cao",
+   "porte": "Pequeno",
+   "pelo": "Pelo curto ou longo",
+   "temperamento": "Vivaz, apegado e dono de uma personalidade enorme.",
+   "fatos": {
+    "porte": "Bem pequeno, de 1,5 a 3 kg.",
+    "energia": "Moderada: brincadeiras em casa e passeios curtos.",
+    "pelagem": "Curta ou longa; escovação semanal e agasalho no frio.",
+    "convivencia": "Escolhe o seu humano preferido; perfeito para apartamento.",
+    "consulta": "Dentes, joelhos, peso e conforto nos dias frios."
+   },
+   "artigo": {
+    "url": "/blog/saude-bucal-caes-gatos-tartaro-escovacao/",
+    "titulo": "Saúde bucal de cães e gatos"
+   }
+  },
+  {
+   "id": "rottweiler",
+   "nome": "Rottweiler",
+   "especie": "cao",
+   "porte": "Grande",
+   "pelo": "Pelo curto",
+   "temperamento": "Calmo, confiante e muito apegado aos seus.",
+   "fatos": {
+    "porte": "Grande e forte, em torno de 40 a 50 kg.",
+    "energia": "Moderada a alta: caminhadas diárias e treino.",
+    "pelagem": "Curta e densa; escovação semanal.",
+    "convivencia": "Carinhoso com a família; vai bem com espaço, rotina e socialização.",
+    "consulta": "Articulações, peso, coração e exames de rotina."
+   },
+   "artigo": {
+    "url": "/blog/checkup-veterinario-frequencia-ideal/",
+    "titulo": "Check-up veterinário"
+   }
+  },
+  {
+   "id": "husky",
+   "nome": "Husky Siberiano",
+   "especie": "cao",
+   "porte": "Médio",
+   "pelo": "Pelo médio",
+   "temperamento": "Sociável, brincalhão e cheio de energia.",
+   "fatos": {
+    "porte": "Médio, de 16 a 27 kg.",
+    "energia": "Muito alta: precisa correr e se exercitar todo dia.",
+    "pelagem": "Dupla e densa; escovação frequente, mais ainda na troca de pelo.",
+    "convivencia": "Amigo de pessoas e cães; gosta de espaço e de sombra fresca.",
+    "consulta": "Conforto no calor, pele e pelagem, olhos e peso."
+   },
+   "artigo": {
+    "url": "/blog/calor-cuidados-caes-gatos-florianopolis/",
+    "titulo": "Calor em Florianópolis"
+   }
+  },
+  {
+   "id": "cocker",
+   "nome": "Cocker Spaniel Inglês",
+   "especie": "cao",
+   "porte": "Médio",
+   "pelo": "Pelo longo",
+   "temperamento": "Meigo, alegre e sempre abanando o rabo.",
+   "fatos": {
+    "porte": "Médio, de 12 a 15 kg.",
+    "energia": "Alta: passeios, brincadeiras e faro em ação.",
+    "pelagem": "Sedosa, com franjas; escovação de 2 a 3 vezes por semana.",
+    "convivencia": "Carinhoso com crianças e outros pets; adora companhia.",
+    "consulta": "Ouvidos, olhos, pele e peso."
+   },
+   "artigo": {
+    "url": "/blog/alteracoes-pele-pelo-avaliacao-veterinaria/",
+    "titulo": "Alterações na pele e no pelo do pet"
+   }
+  },
+  {
+   "id": "persa",
+   "nome": "Persa",
+   "especie": "gato",
+   "porte": "Médio",
+   "pelo": "Pelo longo",
+   "temperamento": "Tranquilo, carinhoso e amante de uma boa almofada.",
+   "fatos": {
+    "porte": "Médio, de 3,5 a 7 kg.",
+    "energia": "Baixa: prefere colo, janela e brincadeiras calmas.",
+    "pelagem": "Longa e densa; escovação diária e olhos limpinhos.",
+    "convivencia": "Calmo com crianças e outros pets; ideal para dentro de casa.",
+    "consulta": "Olhos, respiração, pele e pelagem, rins e dentes."
+   },
+   "artigo": {
+    "url": "/blog/rotina-do-gato-agua-caixa-de-areia-apetite/",
+    "titulo": "Rotina do gato"
+   }
+  },
+  {
+   "id": "siames",
+   "nome": "Siamês",
+   "especie": "gato",
+   "porte": "Médio",
+   "pelo": "Pelo curto",
+   "temperamento": "Falante, esperto e muito ligado ao tutor.",
+   "fatos": {
+    "porte": "Médio e esguio, de 3 a 5 kg.",
+    "energia": "Alta: gosta de brincar, escalar e conversar.",
+    "pelagem": "Curta e fina; escovação semanal.",
+    "convivencia": "Muito sociável; adora companhia e atenção.",
+    "consulta": "Dentes, peso, olhos e o comportamento em casa."
+   },
+   "artigo": {
+    "url": "/blog/gato-dentro-de-casa-enriquecimento-seguranca/",
+    "titulo": "Gato dentro de casa"
+   }
+  },
+  {
+   "id": "maine-coon",
+   "nome": "Maine Coon",
+   "especie": "gato",
+   "porte": "Grande",
+   "pelo": "Pelo longo",
+   "temperamento": "Gigante gentil: dócil, brincalhão e sociável.",
+   "fatos": {
+    "porte": "Grande, de 5 a 10 kg.",
+    "energia": "Moderada: brinca bastante e gosta de explorar.",
+    "pelagem": "Longa e farta; escovação de 2 a 3 vezes por semana.",
+    "convivencia": "Amigo de crianças, cães e outros gatos.",
+    "consulta": "Coração, articulações, peso e pelagem."
+   },
+   "artigo": {
+    "url": "/blog/rotina-do-gato-agua-caixa-de-areia-apetite/",
+    "titulo": "Rotina do gato"
+   }
+  },
+  {
+   "id": "ragdoll",
+   "nome": "Ragdoll",
+   "especie": "gato",
+   "porte": "Grande",
+   "pelo": "Pelo semilongo",
+   "temperamento": "Dócil, relaxado e apaixonado por colo.",
+   "fatos": {
+    "porte": "Grande, de 4,5 a 9 kg.",
+    "energia": "Baixa a moderada: brincadeiras suaves e muito colo.",
+    "pelagem": "Semilonga e sedosa; escovação 2 vezes por semana.",
+    "convivencia": "Muito tranquilo com crianças e outros pets; gato de dentro de casa.",
+    "consulta": "Coração, peso, rins e pelagem."
+   },
+   "artigo": {
+    "url": "/blog/gato-acima-do-peso-cuidados/",
+    "titulo": "Gato acima do peso"
+   }
+  },
+  {
+   "id": "british-shorthair",
+   "nome": "British Shorthair",
+   "especie": "gato",
+   "porte": "Médio",
+   "pelo": "Pelo curto",
+   "temperamento": "Calmo, independente e carinhoso do jeito dele.",
+   "fatos": {
+    "porte": "Médio a grande, de 4 a 8 kg.",
+    "energia": "Baixa a moderada: brincadeiras curtas ao longo do dia.",
+    "pelagem": "Curta e muito densa; escovação semanal.",
+    "convivencia": "Tranquilo com a família; gosta de estar perto, sem grude.",
+    "consulta": "Peso e alimentação, coração e dentes."
+   },
+   "artigo": {
+    "url": "/blog/gato-acima-do-peso-cuidados/",
+    "titulo": "Gato acima do peso"
+   }
+  },
+  {
+   "id": "sphynx",
+   "nome": "Sphynx",
+   "especie": "gato",
+   "porte": "Médio",
+   "pelo": "Sem pelo",
+   "temperamento": "Extrovertido, carinhoso e sempre em busca de calor.",
+   "fatos": {
+    "porte": "Médio, de 3,5 a 6 kg.",
+    "energia": "Alta: brincalhão e curioso.",
+    "pelagem": "Sem pelos aparentes; pele limpa, hidratada e protegida do sol.",
+    "convivencia": "Grudado na família; gosta de cobertor e de colo quentinho.",
+    "consulta": "Pele, ouvidos, coração e conforto térmico."
+   },
+   "artigo": {
+    "url": "/blog/gato-dentro-de-casa-enriquecimento-seguranca/",
+    "titulo": "Gato dentro de casa"
+   }
+  },
+  {
+   "id": "bengal",
+   "nome": "Bengal",
+   "especie": "gato",
+   "porte": "Médio",
+   "pelo": "Pelo curto",
+   "temperamento": "Atlético, curioso e cheio de energia.",
+   "fatos": {
+    "porte": "Médio a grande, de 4 a 7 kg.",
+    "energia": "Muito alta: precisa escalar, correr e caçar brinquedos.",
+    "pelagem": "Curta e macia, com pintas; escovação semanal.",
+    "convivencia": "Brincalhão com a família; pede enriquecimento em casa.",
+    "consulta": "Peso, coração, digestão e a rotina de brincadeiras."
+   },
+   "artigo": {
+    "url": "/blog/gato-dentro-de-casa-enriquecimento-seguranca/",
+    "titulo": "Gato dentro de casa"
+   }
+  },
+  {
+   "id": "angora",
+   "nome": "Angorá Turco",
+   "especie": "gato",
+   "porte": "Médio",
+   "pelo": "Pelo semilongo",
+   "temperamento": "Elegante, brincalhão e muito inteligente.",
+   "fatos": {
+    "porte": "Médio, de 2,5 a 5 kg.",
+    "energia": "Alta: ágil, gosta de alturas e de brincar.",
+    "pelagem": "Semilonga e sedosa; escovação 2 vezes por semana.",
+    "convivencia": "Apegado à família; gosta de participar de tudo.",
+    "consulta": "Pelagem, peso, coração e audição."
+   },
+   "artigo": {
+    "url": "/blog/gato-dentro-de-casa-enriquecimento-seguranca/",
+    "titulo": "Gato dentro de casa"
+   }
+  },
+  {
+   "id": "exotico",
+   "nome": "Exótico de Pelo Curto",
+   "especie": "gato",
+   "porte": "Médio",
+   "pelo": "Pelo curto",
+   "temperamento": "Doce e sossegado, com jeito de ursinho de pelúcia.",
+   "fatos": {
+    "porte": "Médio, de 3,5 a 6,5 kg.",
+    "energia": "Baixa a moderada: brincalhão na medida certa.",
+    "pelagem": "Curta e fofa; escovação semanal e olhos limpinhos.",
+    "convivencia": "Calmo e carinhoso; ótimo companheiro de apartamento.",
+    "consulta": "Olhos, respiração, rins e peso."
+   },
+   "artigo": {
+    "url": "/blog/rotina-do-gato-agua-caixa-de-areia-apetite/",
+    "titulo": "Rotina do gato"
+   }
+  },
+  {
+   "id": "noruegues",
+   "nome": "Norueguês da Floresta",
+   "especie": "gato",
+   "porte": "Grande",
+   "pelo": "Pelo longo",
+   "temperamento": "Tranquilo, aventureiro e muito companheiro.",
+   "fatos": {
+    "porte": "Grande, de 4 a 9 kg.",
+    "energia": "Moderada: adora escalar e observar do alto.",
+    "pelagem": "Longa e dupla; escovação de 2 a 3 vezes por semana.",
+    "convivencia": "Amigável com crianças e outros pets; gosta de arranhadores altos.",
+    "consulta": "Coração, articulações, peso e pelagem."
+   },
+   "artigo": {
+    "url": "/blog/gato-dentro-de-casa-enriquecimento-seguranca/",
+    "titulo": "Gato dentro de casa"
+   }
+  },
+  {
+   "id": "caramelo",
+   "nome": "Vira-lata Caramelo",
+   "especie": "cao",
+   "porte": "Médio",
+   "pelo": "Pelo curto",
+   "temperamento": "Patrimônio nacional: esperto, afetuoso e parceiro.",
+   "fatos": {
+    "porte": "Costuma ser médio, de 10 a 25 kg; cada um é único.",
+    "energia": "Moderada a alta: passeios diários e brincadeiras.",
+    "pelagem": "Curta; escovação semanal resolve.",
+    "convivencia": "Se adapta a quase tudo: casa, apartamento, crianças e outros pets.",
+    "consulta": "Vacinas, prevenção de parasitas, peso e check-up."
+   },
+   "artigo": {
+    "url": "/blog/adotou-cao-ou-gato-adulto-primeiras-semanas/",
+    "titulo": "Adotou um cão ou gato adulto? A primeira avaliação em casa e a rotina das primeiras semanas"
+   }
+  },
+  {
+   "id": "pretinho",
+   "nome": "Vira-lata Pretinho",
+   "especie": "cao",
+   "porte": "Vários portes",
+   "pelo": "Pelo curto",
+   "temperamento": "Brilhante por fora, puro amor por dentro.",
+   "fatos": {
+    "porte": "De pequeno a grande; cada um é único.",
+    "energia": "Varia com a idade e o jeito de cada um.",
+    "pelagem": "Curta e brilhante; escovação semanal.",
+    "convivencia": "Companheiro fiel; se adapta bem à rotina da família.",
+    "consulta": "Vacinas, prevenção de parasitas, peso e check-up."
+   },
+   "artigo": {
+    "url": "/blog/checkup-veterinario-frequencia-ideal/",
+    "titulo": "Check-up veterinário"
+   }
+  },
+  {
+   "id": "peludinho",
+   "nome": "Vira-lata Peludinho",
+   "especie": "cao",
+   "porte": "Pequeno",
+   "pelo": "Pelo médio a longo",
+   "temperamento": "Descabelado, simpático e sempre disposto a brincar.",
+   "fatos": {
+    "porte": "Em geral pequeno, de 4 a 10 kg; cada um é único.",
+    "energia": "Moderada: passeios e brincadeiras em casa.",
+    "pelagem": "Média a longa; escovação frequente e tosa quando precisar.",
+    "convivencia": "Carinhoso e adaptável; ótimo companheiro de apartamento.",
+    "consulta": "Pele e pelagem, dentes, vacinas e prevenção de parasitas."
+   },
+   "artigo": {
+    "url": "/blog/vacinacao-caes-gatos-protocolo/",
+    "titulo": "Vacinação de cães e gatos"
+   }
+  },
+  {
+   "id": "malhado",
+   "nome": "Vira-lata Malhado",
+   "especie": "cao",
+   "porte": "Médio",
+   "pelo": "Pelo curto",
+   "temperamento": "Cada mancha conta uma história; todas terminam em carinho.",
+   "fatos": {
+    "porte": "De pequeno a médio; cada um é único.",
+    "energia": "Moderada a alta: gosta de passear e explorar.",
+    "pelagem": "Curta; escovação semanal.",
+    "convivencia": "Sociável e brincalhão; se adapta bem à família.",
+    "consulta": "Vacinas, prevenção de parasitas, pele e check-up."
+   },
+   "artigo": {
+    "url": "/blog/vermifugacao-pulgas-carrapatos-prevencao/",
+    "titulo": "Vermifugação, pulgas e carrapatos"
+   }
+  },
+  {
+   "id": "frajola",
+   "nome": "Gato Frajola",
+   "especie": "gato",
+   "porte": "Médio",
+   "pelo": "Pelo curto",
+   "temperamento": "De smoking o dia todo: sociável, falante e brincalhão.",
+   "fatos": {
+    "porte": "Médio, de 3,5 a 5,5 kg; cada um é único.",
+    "energia": "Moderada: brincadeiras de caça e boas sonecas.",
+    "pelagem": "Curta, preta e branca; escovação semanal.",
+    "convivencia": "Carinhoso e adaptável; vive bem dentro de casa.",
+    "consulta": "Vacinas, peso, dentes e check-up."
+   },
+   "artigo": {
+    "url": "/blog/gato-dentro-de-casa-enriquecimento-seguranca/",
+    "titulo": "Gato dentro de casa"
+   }
+  },
+  {
+   "id": "laranja",
+   "nome": "Gato Laranja",
+   "especie": "gato",
+   "porte": "Médio",
+   "pelo": "Pelo curto",
+   "temperamento": "Simpático, guloso e mestre em pedir carinho.",
+   "fatos": {
+    "porte": "Médio, de 4 a 6 kg; cada um é único.",
+    "energia": "Moderada: brinca, come e dorme com gosto.",
+    "pelagem": "Curta ou semilonga, em tons de laranja; escovação semanal.",
+    "convivencia": "Sociável com pessoas e outros pets.",
+    "consulta": "Peso e alimentação, dentes, vacinas e check-up."
+   },
+   "artigo": {
+    "url": "/blog/gato-acima-do-peso-cuidados/",
+    "titulo": "Gato acima do peso"
+   }
+  },
+  {
+   "id": "tricolor",
+   "nome": "Gata Tricolor",
+   "especie": "gato",
+   "porte": "Médio",
+   "pelo": "Pelo curto",
+   "temperamento": "Quase sempre fêmea, cheia de personalidade e de charme.",
+   "fatos": {
+    "porte": "Médio, de 3 a 5 kg; cada uma é única.",
+    "energia": "Moderada: curiosa e brincalhona.",
+    "pelagem": "Curta, em preto, laranja e branco; escovação semanal.",
+    "convivencia": "Carinhosa com quem conquista a sua confiança.",
+    "consulta": "Vacinas, peso, dentes e check-up."
+   },
+   "artigo": {
+    "url": "/blog/rotina-do-gato-agua-caixa-de-areia-apetite/",
+    "titulo": "Rotina do gato"
+   }
+  },
+  {
+   "id": "rajado",
+   "nome": "Gato Rajado",
+   "especie": "gato",
+   "porte": "Médio",
+   "pelo": "Pelo curto",
+   "temperamento": "O tigrinho de casa: esperto, ágil e companheiro.",
+   "fatos": {
+    "porte": "Médio, de 3,5 a 5,5 kg; cada um é único.",
+    "energia": "Moderada a alta: caçador de brinquedos e de raios de sol.",
+    "pelagem": "Curta e listrada; escovação semanal.",
+    "convivencia": "Adaptável e carinhoso; vive bem dentro de casa.",
+    "consulta": "Vacinas, prevenção de parasitas, peso e check-up."
+   },
+   "artigo": {
+    "url": "/blog/vacinacao-caes-gatos-protocolo/",
+    "titulo": "Vacinação de cães e gatos"
+   }
+  }
+ ],
+ "cartoes": [
+  {
+   "id": "shih-tzu-1",
+   "raca": "shih-tzu",
+   "frase": "Nasceu para o sofá e para o seu colo.",
+   "midia": [
+    "shih-tzu-1a.webp",
+    "shih-tzu-1b.mp4"
+   ]
+  },
+  {
+   "id": "persa-1",
+   "raca": "persa",
+   "frase": "Realeza felina em tempo integral.",
+   "midia": [
+    "persa-1a.webp",
+    "persa-1b.mp4"
+   ]
+  },
+  {
+   "id": "spitz-alemao-1",
+   "raca": "spitz-alemao",
+   "frase": "Uma bolinha de pelo com energia de sobra.",
+   "midia": [
+    "spitz-alemao-1a.webp",
+    "spitz-alemao-1b.mp4"
+   ]
+  },
+  {
+   "id": "caramelo-1",
+   "raca": "caramelo",
+   "frase": "Patrimônio nacional de quatro patas.",
+   "midia": [
+    "caramelo-1a.webp",
+    "caramelo-1b.webp"
+   ]
+  },
+  {
+   "id": "yorkshire-1",
+   "raca": "yorkshire",
+   "frase": "Coragem de cão grande num corpinho de bolso.",
+   "midia": [
+    "yorkshire-1a.webp",
+    "yorkshire-1b.mp4"
+   ]
+  },
+  {
+   "id": "siames-1",
+   "raca": "siames",
+   "frase": "Tem sempre algo a dizer.",
+   "midia": [
+    "siames-1a.webp",
+    "siames-1b.mp4"
+   ]
+  },
+  {
+   "id": "buldogue-frances-1",
+   "raca": "buldogue-frances",
+   "frase": "Orelhas de morcego e coração de manteiga.",
+   "midia": [
+    "buldogue-frances-1a.webp",
+    "buldogue-frances-1b.mp4"
+   ]
+  },
+  {
+   "id": "pretinho-1",
+   "raca": "pretinho",
+   "frase": "Pelo que brilha e olhar que conquista.",
+   "midia": [
+    "pretinho-1a.webp",
+    "pretinho-1b.mp4"
+   ]
+  },
+  {
+   "id": "golden-retriever-1",
+   "raca": "golden-retriever",
+   "frase": "Amigo de todo mundo, sem exceção.",
+   "midia": [
+    "golden-retriever-1a.webp",
+    "golden-retriever-1b.mp4"
+   ]
+  },
+  {
+   "id": "maine-coon-1",
+   "raca": "maine-coon",
+   "frase": "O gigante gentil do mundo dos gatos.",
+   "midia": [
+    "maine-coon-1a.webp",
+    "maine-coon-1b.mp4"
+   ]
+  },
+  {
+   "id": "labrador-1",
+   "raca": "labrador",
+   "frase": "Bolinha, água e gente: a receita da felicidade.",
+   "midia": [
+    "labrador-1a.webp",
+    "labrador-1b.mp4"
+   ]
+  },
+  {
+   "id": "peludinho-1",
+   "raca": "peludinho",
+   "frase": "Descabelado e irresistível.",
+   "midia": [
+    "peludinho-1a.webp",
+    "peludinho-1b.mp4"
+   ]
+  },
+  {
+   "id": "pug-1",
+   "raca": "pug",
+   "frase": "Carinha amassada, alegria garantida.",
+   "midia": [
+    "pug-1a.webp",
+    "pug-1b.mp4"
+   ]
+  },
+  {
+   "id": "ragdoll-1",
+   "raca": "ragdoll",
+   "frase": "Amolece no colo como um boneco de pano.",
+   "midia": [
+    "ragdoll-1a.webp",
+    "ragdoll-1b.mp4"
+   ]
+  },
+  {
+   "id": "poodle-1",
+   "raca": "poodle",
+   "frase": "Aprende truque novo antes de você terminar de ensinar.",
+   "midia": [
+    "poodle-1a.webp",
+    "poodle-1b.mp4"
+   ]
+  },
+  {
+   "id": "malhado-1",
+   "raca": "malhado",
+   "frase": "Cada mancha é uma assinatura.",
+   "midia": [
+    "malhado-1a.webp",
+    "malhado-1b.mp4"
+   ]
+  },
+  {
+   "id": "maltes-1",
+   "raca": "maltes",
+   "frase": "Um floquinho branco cheio de carinho.",
+   "midia": [
+    "maltes-1a.webp",
+    "maltes-1b.mp4"
+   ]
+  },
+  {
+   "id": "british-shorthair-1",
+   "raca": "british-shorthair",
+   "frase": "Bochechas fofas e pose de ursinho.",
+   "midia": [
+    "british-shorthair-1a.webp",
+    "british-shorthair-1b.mp4"
+   ]
+  },
+  {
+   "id": "lhasa-apso-1",
+   "raca": "lhasa-apso",
+   "frase": "Vigia de plantão com cara de pelúcia.",
+   "midia": [
+    "lhasa-apso-1a.webp",
+    "lhasa-apso-1b.webp"
+   ]
+  },
+  {
+   "id": "frajola-1",
+   "raca": "frajola",
+   "frase": "De smoking para qualquer ocasião.",
+   "midia": [
+    "frajola-1a.webp",
+    "frajola-1b.mp4"
+   ]
+  },
+  {
+   "id": "dachshund-1",
+   "raca": "dachshund",
+   "frase": "Comprido no corpo e na coragem.",
+   "midia": [
+    "dachshund-1a.webp",
+    "dachshund-1b.mp4"
+   ]
+  },
+  {
+   "id": "sphynx-1",
+   "raca": "sphynx",
+   "frase": "Sem pelo, com muito carinho.",
+   "midia": [
+    "sphynx-1a.webp",
+    "sphynx-1b.mp4"
+   ]
+  },
+  {
+   "id": "pinscher-1",
+   "raca": "pinscher",
+   "frase": "Pequenininho, mas se acha um gigante.",
+   "midia": [
+    "pinscher-1a.webp",
+    "pinscher-1b.mp4"
+   ]
+  },
+  {
+   "id": "laranja-1",
+   "raca": "laranja",
+   "frase": "Um raio de sol que ronrona.",
+   "midia": [
+    "laranja-1a.webp",
+    "laranja-1b.mp4"
+   ]
+  },
+  {
+   "id": "border-collie-1",
+   "raca": "border-collie",
+   "frase": "Olhar atento de quem já entendeu tudo.",
+   "midia": [
+    "border-collie-1a.webp",
+    "border-collie-1b.mp4"
+   ]
+  },
+  {
+   "id": "bengal-1",
+   "raca": "bengal",
+   "frase": "Um mini leopardo na sua sala.",
+   "midia": [
+    "bengal-1a.webp",
+    "bengal-1b.webp"
+   ]
+  },
+  {
+   "id": "pastor-alemao-1",
+   "raca": "pastor-alemao",
+   "frase": "Leal como poucos, atento como ninguém.",
+   "midia": [
+    "pastor-alemao-1a.webp",
+    "pastor-alemao-1b.mp4"
+   ]
+  },
+  {
+   "id": "tricolor-1",
+   "raca": "tricolor",
+   "frase": "Três cores, mil personalidades.",
+   "midia": [
+    "tricolor-1a.webp",
+    "tricolor-1b.mp4"
+   ]
+  },
+  {
+   "id": "schnauzer-1",
+   "raca": "schnauzer",
+   "frase": "Barba e sobrancelha de respeito.",
+   "midia": [
+    "schnauzer-1a.webp",
+    "schnauzer-1b.webp"
+   ]
+  },
+  {
+   "id": "angora-1",
+   "raca": "angora",
+   "frase": "Elegância de bailarina, energia de filhote.",
+   "midia": [
+    "angora-1a.webp",
+    "angora-1b.mp4"
+   ]
+  },
+  {
+   "id": "beagle-1",
+   "raca": "beagle",
+   "frase": "O nariz manda, o resto do corpo obedece.",
+   "midia": [
+    "beagle-1a.webp",
+    "beagle-1b.mp4"
+   ]
+  },
+  {
+   "id": "rajado-1",
+   "raca": "rajado",
+   "frase": "Um tigrinho de bolso.",
+   "midia": [
+    "rajado-1a.webp",
+    "rajado-1b.mp4"
+   ]
+  },
+  {
+   "id": "chihuahua-1",
+   "raca": "chihuahua",
+   "frase": "O menor cão do mundo com a maior das atitudes.",
+   "midia": [
+    "chihuahua-1a.webp",
+    "chihuahua-1b.mp4"
+   ]
+  },
+  {
+   "id": "exotico-1",
+   "raca": "exotico",
+   "frase": "Um ursinho de pelúcia que ronrona.",
+   "midia": [
+    "exotico-1a.webp",
+    "exotico-1b.webp"
+   ]
+  },
+  {
+   "id": "rottweiler-1",
+   "raca": "rottweiler",
+   "frase": "Grandão por fora, manteiga por dentro.",
+   "midia": [
+    "rottweiler-1a.webp",
+    "rottweiler-1b.mp4"
+   ]
+  },
+  {
+   "id": "husky-1",
+   "raca": "husky",
+   "frase": "Olhos que hipnotizam.",
+   "midia": [
+    "husky-1a.webp",
+    "husky-1b.mp4"
+   ]
+  },
+  {
+   "id": "noruegues-1",
+   "raca": "noruegues",
+   "frase": "Um viking peludo e gentil.",
+   "midia": [
+    "noruegues-1a.webp",
+    "noruegues-1b.mp4"
+   ]
+  },
+  {
+   "id": "cocker-1",
+   "raca": "cocker",
+   "frase": "Orelhas de veludo e olhar pidão.",
+   "midia": [
+    "cocker-1a.webp",
+    "cocker-1b.webp"
+   ]
+  },
+  {
+   "id": "poodle-2",
+   "raca": "poodle",
+   "frase": "Cachinhos e inteligência de sobra.",
+   "midia": [
+    "poodle-2a.webp",
+    "poodle-2b.webp"
+   ]
+  },
+  {
+   "id": "ragdoll-2",
+   "raca": "ragdoll",
+   "frase": "Olhos azuis e calma de monge.",
+   "midia": [
+    "ragdoll-2a.webp",
+    "ragdoll-2b.webp"
+   ]
+  },
+  {
+   "id": "maltes-2",
+   "raca": "maltes",
+   "frase": "Colo é o lugar preferido dele no mundo.",
+   "midia": [
+    "maltes-2a.webp",
+    "maltes-2b.webp"
+   ]
+  },
+  {
+   "id": "malhado-2",
+   "raca": "malhado",
+   "frase": "Estampa exclusiva, edição limitada.",
+   "midia": [
+    "malhado-2a.webp",
+    "malhado-2b.webp"
+   ]
+  },
+  {
+   "id": "lhasa-apso-2",
+   "raca": "lhasa-apso",
+   "frase": "Franja charmosa e opinião própria.",
+   "midia": [
+    "lhasa-apso-2a.webp",
+    "lhasa-apso-2b.webp"
+   ]
+  },
+  {
+   "id": "british-shorthair-2",
+   "raca": "british-shorthair",
+   "frase": "Tranquilo, na dele, sempre por perto.",
+   "midia": [
+    "british-shorthair-2a.webp",
+    "british-shorthair-2b.webp"
+   ]
+  },
+  {
+   "id": "dachshund-2",
+   "raca": "dachshund",
+   "frase": "Farejador profissional de petiscos.",
+   "midia": [
+    "dachshund-2a.webp",
+    "dachshund-2b.webp"
+   ]
+  },
+  {
+   "id": "frajola-2",
+   "raca": "frajola",
+   "frase": "Pretinho básico com luvas brancas.",
+   "midia": [
+    "frajola-2a.webp",
+    "frajola-2b.webp"
+   ]
+  },
+  {
+   "id": "pinscher-2",
+   "raca": "pinscher",
+   "frase": "Energia que não cabe no tamanho.",
+   "midia": [
+    "pinscher-2a.webp",
+    "pinscher-2b.webp"
+   ]
+  },
+  {
+   "id": "sphynx-2",
+   "raca": "sphynx",
+   "frase": "Caçador profissional de cobertores quentinhos.",
+   "midia": [
+    "sphynx-2a.webp",
+    "sphynx-2b.webp"
+   ]
+  },
+  {
+   "id": "border-collie-2",
+   "raca": "border-collie",
+   "frase": "Frisbee, bolinha, trilha: ele topa.",
+   "midia": [
+    "border-collie-2a.webp",
+    "border-collie-2b.webp"
+   ]
+  },
+  {
+   "id": "laranja-2",
+   "raca": "laranja",
+   "frase": "Simpatia em formato de gato.",
+   "midia": [
+    "laranja-2a.webp",
+    "laranja-2b.webp"
+   ]
+  },
+  {
+   "id": "pastor-alemao-2",
+   "raca": "pastor-alemao",
+   "frase": "Orelhas em pé, sempre pronto para aprender.",
+   "midia": [
+    "pastor-alemao-2a.webp",
+    "pastor-alemao-2b.webp"
+   ]
+  },
+  {
+   "id": "bengal-2",
+   "raca": "bengal",
+   "frase": "Escala, salta e inventa moda.",
+   "midia": [
+    "bengal-2a.webp",
+    "bengal-2b.webp"
+   ]
+  },
+  {
+   "id": "schnauzer-2",
+   "raca": "schnauzer",
+   "frase": "Sério só na aparência.",
+   "midia": [
+    "schnauzer-2a.webp",
+    "schnauzer-2b.webp"
+   ]
+  },
+  {
+   "id": "tricolor-2",
+   "raca": "tricolor",
+   "frase": "Dizem que dá sorte. A gente acredita.",
+   "midia": [
+    "tricolor-2a.webp",
+    "tricolor-2b.webp"
+   ]
+  },
+  {
+   "id": "beagle-2",
+   "raca": "beagle",
+   "frase": "Orelhas compridas e alegria sem fim.",
+   "midia": [
+    "beagle-2a.webp",
+    "beagle-2b.webp"
+   ]
+  },
+  {
+   "id": "angora-2",
+   "raca": "angora",
+   "frase": "Cauda de pluma e charme de sobra.",
+   "midia": [
+    "angora-2a.webp",
+    "angora-2b.webp"
+   ]
+  },
+  {
+   "id": "chihuahua-2",
+   "raca": "chihuahua",
+   "frase": "Cabe na bolsa e domina a casa.",
+   "midia": [
+    "chihuahua-2a.webp",
+    "chihuahua-2b.webp"
+   ]
+  },
+  {
+   "id": "rajado-2",
+   "raca": "rajado",
+   "frase": "O M na testa é de maravilhoso.",
+   "midia": [
+    "rajado-2a.webp",
+    "rajado-2b.webp"
+   ]
+  },
+  {
+   "id": "rottweiler-2",
+   "raca": "rottweiler",
+   "frase": "Companheiro firme e tranquilo.",
+   "midia": [
+    "rottweiler-2a.webp",
+    "rottweiler-2b.webp"
+   ]
+  },
+  {
+   "id": "exotico-2",
+   "raca": "exotico",
+   "frase": "Carinha redonda, jeito sossegado.",
+   "midia": [
+    "exotico-2a.webp",
+    "exotico-2b.webp"
+   ]
+  },
+  {
+   "id": "husky-2",
+   "raca": "husky",
+   "frase": "Conversa, uiva e opina sobre tudo.",
+   "midia": [
+    "husky-2a.webp",
+    "husky-2b.webp"
+   ]
+  },
+  {
+   "id": "caramelo-2",
+   "raca": "caramelo",
+   "frase": "Esperto, grato e parceiro para tudo.",
+   "midia": [
+    "caramelo-2a.webp",
+    "caramelo-2b.webp"
+   ]
+  },
+  {
+   "id": "cocker-2",
+   "raca": "cocker",
+   "frase": "Alegria que abana o corpo inteiro.",
+   "midia": [
+    "cocker-2a.webp",
+    "cocker-2b.webp"
+   ]
+  },
+  {
+   "id": "noruegues-2",
+   "raca": "noruegues",
+   "frase": "Do alto do arranhador, ele vê tudo.",
+   "midia": [
+    "noruegues-2a.webp",
+    "noruegues-2b.webp"
+   ]
+  },
+  {
+   "id": "shih-tzu-2",
+   "raca": "shih-tzu",
+   "frase": "O topete preso no alto é marca registrada.",
+   "midia": [
+    "shih-tzu-2a.webp",
+    "shih-tzu-2b.webp"
+   ]
+  },
+  {
+   "id": "pretinho-2",
+   "raca": "pretinho",
+   "frase": "Elegante em qualquer ocasião.",
+   "midia": [
+    "pretinho-2a.webp",
+    "pretinho-2b.webp"
+   ]
+  },
+  {
+   "id": "spitz-alemao-2",
+   "raca": "spitz-alemao",
+   "frase": "Pequeno no tamanho, gigante na personalidade.",
+   "midia": [
+    "spitz-alemao-2a.webp",
+    "spitz-alemao-2b.webp"
+   ]
+  },
+  {
+   "id": "persa-2",
+   "raca": "persa",
+   "frase": "Especialista em almofadas macias.",
+   "midia": [
+    "persa-2a.webp",
+    "persa-2b.webp"
+   ]
+  },
+  {
+   "id": "yorkshire-2",
+   "raca": "yorkshire",
+   "frase": "Lacinho no topete e pose de estrela.",
+   "midia": [
+    "yorkshire-2a.webp",
+    "yorkshire-2b.webp"
+   ]
+  },
+  {
+   "id": "peludinho-2",
+   "raca": "peludinho",
+   "frase": "Um tapetinho feliz que te segue pela casa.",
+   "midia": [
+    "peludinho-2a.webp",
+    "peludinho-2b.webp"
+   ]
+  },
+  {
+   "id": "buldogue-frances-2",
+   "raca": "buldogue-frances",
+   "frase": "Especialista em caras e bocas.",
+   "midia": [
+    "buldogue-frances-2a.webp",
+    "buldogue-frances-2b.webp"
+   ]
+  },
+  {
+   "id": "siames-2",
+   "raca": "siames",
+   "frase": "Olhos azuis e curiosidade sem fim.",
+   "midia": [
+    "siames-2a.webp",
+    "siames-2b.webp"
+   ]
+  },
+  {
+   "id": "golden-retriever-2",
+   "raca": "golden-retriever",
+   "frase": "Viu água, quer nadar.",
+   "midia": [
+    "golden-retriever-2a.webp",
+    "golden-retriever-2b.webp"
+   ]
+  },
+  {
+   "id": "labrador-2",
+   "raca": "labrador",
+   "frase": "Rabo que não para de abanar.",
+   "midia": [
+    "labrador-2a.webp",
+    "labrador-2b.webp"
+   ]
+  },
+  {
+   "id": "maine-coon-2",
+   "raca": "maine-coon",
+   "frase": "Cauda de espanador e jeito de filhote.",
+   "midia": [
+    "maine-coon-2a.webp",
+    "maine-coon-2b.webp"
+   ]
+  },
+  {
+   "id": "pug-2",
+   "raca": "pug",
+   "frase": "O palhacinho oficial da casa.",
+   "midia": [
+    "pug-2a.webp",
+    "pug-2b.webp"
+   ]
+  },
+  {
+   "id": "schnauzer-3",
+   "raca": "schnauzer",
+   "frase": "Um bigodudo cheio de alegria.",
+   "midia": [
+    "schnauzer-3a.webp",
+    "schnauzer-3b.webp"
+   ]
+  },
+  {
+   "id": "beagle-3",
+   "raca": "beagle",
+   "frase": "Farejou petisco? Chegou primeiro.",
+   "midia": [
+    "beagle-3a.webp",
+    "beagle-3b.webp"
+   ]
+  },
+  {
+   "id": "tricolor-3",
+   "raca": "tricolor",
+   "frase": "Pintada à mão, uma por uma.",
+   "midia": [
+    "tricolor-3a.webp",
+    "tricolor-3b.webp"
+   ]
+  },
+  {
+   "id": "chihuahua-3",
+   "raca": "chihuahua",
+   "frase": "Olhos grandes de quem não perde nada.",
+   "midia": [
+    "chihuahua-3a.webp",
+    "chihuahua-3b.webp"
+   ]
+  },
+  {
+   "id": "rottweiler-3",
+   "raca": "rottweiler",
+   "frase": "Um abraço de 45 quilos.",
+   "midia": [
+    "rottweiler-3a.webp",
+    "rottweiler-3b.webp"
+   ]
+  },
+  {
+   "id": "rajado-3",
+   "raca": "rajado",
+   "frase": "Listras de selva, coração de casa.",
+   "midia": [
+    "rajado-3a.webp",
+    "rajado-3b.webp"
+   ]
+  },
+  {
+   "id": "husky-3",
+   "raca": "husky",
+   "frase": "Aventureiro por natureza.",
+   "midia": [
+    "husky-3a.webp",
+    "husky-3b.webp"
+   ]
+  },
+  {
+   "id": "cocker-3",
+   "raca": "cocker",
+   "frase": "Companheiro doce para todas as horas.",
+   "midia": [
+    "cocker-3a.webp",
+    "cocker-3b.webp"
+   ]
+  },
+  {
+   "id": "caramelo-3",
+   "raca": "caramelo",
+   "frase": "Único no mundo: não existe outro igual.",
+   "midia": [
+    "caramelo-3a.webp",
+    "caramelo-3b.webp"
+   ]
+  },
+  {
+   "id": "shih-tzu-3",
+   "raca": "shih-tzu",
+   "frase": "Segue você pela casa como uma sombrinha peluda.",
+   "midia": [
+    "shih-tzu-3a.webp",
+    "shih-tzu-3b.webp"
+   ]
+  },
+  {
+   "id": "spitz-alemao-3",
+   "raca": "spitz-alemao",
+   "frase": "Aquele sorriso que derrete qualquer um.",
+   "midia": [
+    "spitz-alemao-3a.webp",
+    "spitz-alemao-3b.webp"
+   ]
+  },
+  {
+   "id": "pretinho-3",
+   "raca": "pretinho",
+   "frase": "Amor em estado puro, na cor mais chique.",
+   "midia": [
+    "pretinho-3a.webp",
+    "pretinho-3b.webp"
+   ]
+  },
+  {
+   "id": "yorkshire-3",
+   "raca": "yorkshire",
+   "frase": "Pequeno explorador de quintais e almofadas.",
+   "midia": [
+    "yorkshire-3a.webp",
+    "yorkshire-3b.webp"
+   ]
+  },
+  {
+   "id": "buldogue-frances-3",
+   "raca": "buldogue-frances",
+   "frase": "Soneca é com ele mesmo.",
+   "midia": [
+    "buldogue-frances-3a.webp",
+    "buldogue-frances-3b.webp"
+   ]
+  },
+  {
+   "id": "peludinho-3",
+   "raca": "peludinho",
+   "frase": "Mistura que deu muito certo.",
+   "midia": [
+    "peludinho-3a.webp",
+    "peludinho-3b.webp"
+   ]
+  },
+  {
+   "id": "golden-retriever-3",
+   "raca": "golden-retriever",
+   "frase": "Um sorriso dourado para alegrar o dia.",
+   "midia": [
+    "golden-retriever-3a.webp",
+    "golden-retriever-3b.webp"
+   ]
+  },
+  {
+   "id": "labrador-3",
+   "raca": "labrador",
+   "frase": "Parceiro para a praia e para o sofá.",
+   "midia": [
+    "labrador-3a.webp",
+    "labrador-3b.webp"
+   ]
+  },
+  {
+   "id": "malhado-3",
+   "raca": "malhado",
+   "frase": "Pintado para alegrar a casa.",
+   "midia": [
+    "malhado-3a.webp",
+    "malhado-3b.webp"
+   ]
+  },
+  {
+   "id": "pug-3",
+   "raca": "pug",
+   "frase": "Ronquinho que embala a soneca da família.",
+   "midia": [
+    "pug-3a.webp",
+    "pug-3b.webp"
+   ]
+  },
+  {
+   "id": "poodle-3",
+   "raca": "poodle",
+   "frase": "Elegante até correndo atrás da bolinha.",
+   "midia": [
+    "poodle-3a.webp",
+    "poodle-3b.webp"
+   ]
+  },
+  {
+   "id": "frajola-3",
+   "raca": "frajola",
+   "frase": "Elegante até dormindo de barriga para cima.",
+   "midia": [
+    "frajola-3a.webp",
+    "frajola-3b.webp"
+   ]
+  },
+  {
+   "id": "maltes-3",
+   "raca": "maltes",
+   "frase": "Pequeno, leve e sempre por perto.",
+   "midia": [
+    "maltes-3a.webp",
+    "maltes-3b.webp"
+   ]
+  },
+  {
+   "id": "lhasa-apso-3",
+   "raca": "lhasa-apso",
+   "frase": "Leal à família de corpo e alma.",
+   "midia": [
+    "lhasa-apso-3a.webp",
+    "lhasa-apso-3b.webp"
+   ]
+  },
+  {
+   "id": "laranja-3",
+   "raca": "laranja",
+   "frase": "Hora do sachê? Ele já sabe.",
+   "midia": [
+    "laranja-3a.webp",
+    "laranja-3b.webp"
+   ]
+  },
+  {
+   "id": "dachshund-3",
+   "raca": "dachshund",
+   "frase": "O salsicha que conquista a casa inteira.",
+   "midia": [
+    "dachshund-3a.webp",
+    "dachshund-3b.webp"
+   ]
+  },
+  {
+   "id": "pinscher-3",
+   "raca": "pinscher",
+   "frase": "Alerta máximo: nada passa despercebido.",
+   "midia": [
+    "pinscher-3a.webp",
+    "pinscher-3b.webp"
+   ]
+  },
+  {
+   "id": "border-collie-3",
+   "raca": "border-collie",
+   "frase": "Cabeça e pernas sempre a mil.",
+   "midia": [
+    "border-collie-3a.webp",
+    "border-collie-3b.webp"
+   ]
+  },
+  {
+   "id": "pastor-alemao-3",
+   "raca": "pastor-alemao",
+   "frase": "Um grandão de coração enorme.",
+   "midia": [
+    "pastor-alemao-3a.webp",
+    "pastor-alemao-3b.webp"
+   ]
+  }
+ ]
+}
