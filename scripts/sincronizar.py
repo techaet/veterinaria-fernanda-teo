@@ -279,9 +279,24 @@ def blog_e_home(temas_por_slug):
     gravar(home, trocar_bloco(s, "artigos-home", bloco))
 
 
+# ---------- raças (Deu Match!) ----------
+def racas():
+    """As raças de racas/racas.json em HTML simples no fim de /racas/ (os cartões são montados por JavaScript; a busca lê este bloco)."""
+    p = RAIZ / "racas/index.html"
+    if not p.exists():
+        return
+    d = json.loads(ler(RAIZ / "racas/racas.json"))
+    bloco = "".join(
+        f'\n      <h3>{h(r["nome"])}</h3>\n      <p>{h(" · ".join([d["especies"][r["especie"]], r["porte"], r["pelo"]]))}. {h(r["temperamento"])}</p>\n      <dl>'
+        + "".join(f'<dt>{h(n)}</dt><dd>{h(r["fatos"][k])}</dd>' for k, n in d["fatos"]) + "</dl>"
+        for r in d["racas"])
+    gravar(p, trocar_bloco(ler(p), "racas-lista", bloco + "\n      "))
+
+
 def main():
     for p in paginas_publicas():
         pagina(p)
+    racas()
     temas = dict(artigo(p) for p in sorted((RAIZ / "blog").glob("*/index.html")))
     blog_e_home(temas)
     podcasts()

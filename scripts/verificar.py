@@ -156,6 +156,38 @@ for img in list(RAIZ.glob("images/**/*")) + list(RAIZ.glob("blog/assets/*")):
     if img.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp") and img.stat().st_size > MAX_IMG_KB * 1024:
         erro(img, f"imagem com {img.stat().st_size // 1024} KB (máx. {MAX_IMG_KB} KB) — converta com cwebp -q 80 -resize 1600 0")
 
+# Raças (Deu Match!): toda raça com os campos obrigatórios, todo cartão com raça e frase, toda figurinha no disco
+arq_racas = RAIZ / "racas/racas.json"
+if arq_racas.exists():
+    dm = json.loads(arq_racas.read_text(encoding="utf-8"))
+    ids = {r.get("id") for r in dm["racas"]}
+    for r in dm["racas"]:
+        for campo in ("id", "nome", "especie", "porte", "pelo", "temperamento"):
+            if not r.get(campo):
+                erro(arq_racas, f'raça {r.get("id")}: falta "{campo}"')
+        if r.get("especie") not in dm["especies"]:
+            erro(arq_racas, f'raça {r.get("id")}: espécie desconhecida "{r.get("especie")}"')
+        for k, _ in dm["fatos"]:
+            if not r.get("fatos", {}).get(k):
+                erro(arq_racas, f'raça {r.get("id")}: falta o fato "{k}"')
+        if (a := r.get("artigo")) and not (RAIZ / a["url"].strip("/") / "index.html").exists():
+            erro(arq_racas, f'raça {r.get("id")}: artigo inexistente {a["url"]}')
+        fotos = [f for c in dm["cartoes"] if c.get("raca") == r.get("id") for f in c.get("midia", []) if f.endswith(".webp")]
+        if not fotos:
+            erro(arq_racas, f'raça {r.get("id")}: nenhum cartão com foto')
+    for c in dm["cartoes"]:
+        if c.get("raca") not in ids:
+            erro(arq_racas, f'cartão {c.get("id")}: raça desconhecida "{c.get("raca")}"')
+        if not c.get("frase") or not c.get("midia"):
+            erro(arq_racas, f'cartão {c.get("id")}: falta frase ou figurinha')
+        for f in c.get("midia", []):
+            for alvo in [f] + ([f.replace(".mp4", ".webp")] if f.endswith(".mp4") else []):  # vídeo tem capa .webp de mesmo nome
+                if not (RAIZ / "images/racas" / alvo).exists():
+                    erro(arq_racas, f'cartão {c.get("id")}: arquivo ausente images/racas/{alvo}')
+    for mp4 in RAIZ.glob("images/racas/*.mp4"):
+        if mp4.stat().st_size > 1500 * 1024:
+            erro(mp4, f"vídeo com {mp4.stat().st_size // 1024} KB (máx. 1500 KB)")
+
 if erros:
     print(f"✗ {len(erros)} problema(s):")
     print("\n".join(f"  - {e}" for e in erros))
