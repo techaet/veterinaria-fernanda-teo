@@ -28,6 +28,9 @@
   transform-origin:50% 90%;transition:transform .32s var(--suave);will-change:transform;--sim:0;--nao:0;cursor:grab;border-radius:28px}
 .giro{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s var(--mola)}
 .cartao.virado .giro{transform:rotateY(180deg)}
+/* iPhone (Safari) ignora o backface-visibility em partes da face que viram camada própria: a face de costas também some, na metade do giro */
+.frente,.verso{transition:visibility 0s linear .35s}
+.cartao.virado .frente,.cartao:not(.virado) .verso{visibility:hidden}
 #app .cartao:focus-visible{outline:3px solid var(--verde);outline-offset:4px}
 .face,.cartao-fecho{position:absolute;inset:0;border-radius:28px;overflow:hidden;background:#0f2a1a;backface-visibility:hidden;-webkit-backface-visibility:hidden;
   box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 30px 60px -28px rgba(2,12,6,.8),0 8px 18px -10px rgba(2,12,6,.45)}
