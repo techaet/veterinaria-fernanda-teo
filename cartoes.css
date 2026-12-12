@@ -31,6 +31,9 @@
 .cartoes .cartao.virado{touch-action:pan-y;cursor:auto;user-select:text;-webkit-user-select:text}
 .cartoes .giro{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s var(--mola)}
 .cartoes .cartao.virado .giro{transform:rotateY(180deg)}
+/* iPhone (Safari) ignora o backface-visibility em partes da face que viram camada própria: a face de costas também some, na metade do giro */
+.cartoes .frente,.cartoes .verso{transition:visibility 0s linear .35s}
+.cartoes .cartao.virado .frente,.cartoes .cartao:not(.virado) .verso{visibility:hidden}
 /* a face escondida ainda pega o toque e a rolagem: desliga */
 .cartoes .cartao.virado .frente,.cartoes .cartao:not(.virado) .verso{pointer-events:none}
 .cartoes .cartao:focus-visible{outline:3px solid var(--verde);outline-offset:4px}
