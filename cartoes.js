@@ -135,7 +135,7 @@
       if (e.key === 'ArrowLeft') { e.preventDefault(); decidir(false); }
     });
     return {
-      carregar(itens) { st.itens = itens; st.i = 0; desenhar(); },
+      carregar(itens) { st.itens = embaralhar(itens); st.i = 0; desenhar(); },  // a cada visita (e a cada tema) outra ordem
       decidir, topo,
       ir(d) { st.i += d; desenhar(); },
     };
@@ -144,6 +144,8 @@
   // As capas são paisagem (3:2): inteiras no alto do cartão, e a mesma foto desfocada enche o fundo.
   const capa = (src, pos) => { const l = pos > 1 ? ' loading="lazy"' : '';
     return `<img class="fig" src="${h(src)}" alt="" draggable="false"${l}><img class="capa" src="${h(src)}" alt="" draggable="false"${l}>`; };
+
+  const embaralhar = l => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
 
   function montarRaiz(antes, rotulo, doca) {
     const s = document.createElement('section');
