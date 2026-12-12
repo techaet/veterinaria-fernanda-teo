@@ -69,7 +69,7 @@ def versionar_css(p, s):
 
 def paginas_publicas():
     return [p for p in RAIZ.glob("**/*.html")
-            if not any(x in p.parts for x in ("incorporacao-agenda-vet", ".git", ".claude", "node_modules", "pagefind", "scripts"))
+            if not any(x in p.relative_to(RAIZ).parts for x in ("incorporacao-agenda-vet", ".git", ".claude", "node_modules", "pagefind", "scripts"))
             and not p.name.startswith("google")]
 
 
