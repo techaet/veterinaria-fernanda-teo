@@ -294,3 +294,9 @@ body.tema-floresta, body.tema-floresta.blog-page { background: #0C2215; color: v
   .tema-floresta .indice,
   .tema-floresta .contato-caixa { background: rgba(20, 52, 33, 0.92); }
 }
+
+/* Menu de três traços também na faixa intermediária (ver style.css) */
+@media (min-width: 769px) and (max-width: 1199px) {
+  .tema-floresta .navbar-menu { background: #10281A; border-bottom: 1px solid rgba(255, 255, 255, 0.10); }
+  .tema-floresta .navbar-menu a { border-bottom-color: rgba(255, 255, 255, 0.08); }
+}

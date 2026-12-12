@@ -1721,3 +1721,19 @@ body.agenda-page .agenda-embed { padding-top: 100px; }
   .pp-play { transition: none; }
   .pp-play:hover, .pp-play:active { transform: none; }
 }
+
+/* Menu sempre em uma linha: nome da marca e itens não quebram; sem espaço para todos, vira o menu de três traços */
+.navbar-logo-text strong, .navbar-logo-text span, .navbar-menu a, .navbar-busca { white-space: nowrap; }
+@media (min-width: 1200px) { .navbar-menu { gap: 22px; } }
+@media (min-width: 769px) and (max-width: 1199px) {
+  .navbar-menu {
+    display: none; position: absolute; top: 76px; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 16px; padding: 20px 24px;
+    background: white; border-bottom: 1px solid #F0F0F0; box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  }
+  .navbar-menu.aberto { display: flex; }
+  .navbar-menu a { font-size: 1rem; padding: 8px 0; border-bottom: 1px solid #F5F5F5; }
+  .navbar-menu a.btn-navbar { display: inline-block; height: auto; text-align: center; margin-top: 8px; padding: 14px 40px; border-bottom: none; }
+  .navbar-busca pagefind-modal-trigger { width: 100%; }
+  .navbar-toggle { display: flex; }
+}
