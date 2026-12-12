@@ -150,10 +150,30 @@
     s.innerHTML = `<div class="c-mesa"><div class="c-pilha"></div><div class="c-doca">${doca}</div></div>
       <p class="sr-only c-voz" aria-live="polite"></p>`;
     antes.before(s);
-    corpo.classList.add('modo-cartoes');
     // o botão flutuante "Agendar Consulta" sai enquanto os cartões estão na tela (tapava a doca)
     new IntersectionObserver(([e]) => corpo.classList.toggle('cartoes-na-tela', e.isIntersecting), { threshold: 0.35 }).observe(s);
     return s;
+  }
+
+  // Seletor "Cartões | Lista" no alto da página; no celular, cartões é o padrão. A escolha fica salva no aparelho.
+  function seletor(raiz, aoMudar) {
+    const CH = 'fernanda_visualizacao', barra = document.createElement('div');
+    barra.className = 'c-modos'; barra.setAttribute('role', 'group'); barra.setAttribute('aria-label', 'Forma de ver');
+    barra.innerHTML = '<button type="button" data-modo="cartoes">Cartões</button><button type="button" data-modo="lista">Lista</button>';
+    document.querySelector('.blog-hero-copy').append(barra);
+    const aplicar = m => {
+      corpo.classList.toggle('modo-cartoes', m === 'cartoes');
+      raiz.hidden = m !== 'cartoes';
+      barra.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.modo === m));
+      aoMudar(m);
+    };
+    barra.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      try { localStorage.setItem(CH, b.dataset.modo); } catch (x) {}
+      aplicar(b.dataset.modo); evento('visualizacao', { modo: b.dataset.modo, pagina: modo });
+    });
+    let m = 'cartoes'; try { m = localStorage.getItem(CH) === 'lista' ? 'lista' : 'cartoes'; } catch (x) {}
+    aplicar(m);
   }
 
   // ---------- blog: artigos, artigo inteiro no verso, "Para ler" ----------
@@ -245,7 +265,7 @@
     });
     raiz.querySelector('.r-nao').onclick = () => pilha.decidir(false);
     raiz.querySelector('.r-sim').onclick = () => pilha.decidir(true);
-    contar(); montar();
+    contar(); montar(); seletor(raiz, () => {});
   }
 
   // ---------- podcast: um cartão por episódio, com player ----------
@@ -309,6 +329,7 @@
     raiz.querySelector('.c-ant').onclick = () => pilha.ir(-1);
     raiz.querySelector('.c-prox').onclick = () => pilha.decidir(false, 1.2, [-1, 0.08]);
     pilha.carregar(eps);
+    seletor(raiz, m => { if (m === 'lista') audio.pause(); });  // na lista, quem toca é o player de cada episódio
   }
 
   if (modo === 'blog') blog(); else podcast();

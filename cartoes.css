@@ -1,6 +1,19 @@
 /* Cartões no celular para /blog/ e /podcast/ (cartoes.js). Mesmo desenho do Deu Match! (racas/racas.css): mexa lá e cá juntos.
    Só vale quando o cartoes.js montou a pilha (tela até 720 px); fora disso, nada aqui pega. */
-.modo-cartoes #lista-artigos,.modo-cartoes .blog-destaques,.modo-cartoes .podcast-lista{display:none}
+/* modo cartões: o topo encolhe (fica só o título e o seletor) e os cartões são a primeira coisa da página */
+.modo-cartoes #lista-artigos,.modo-cartoes .blog-destaques,.modo-cartoes .podcast-lista,.modo-cartoes .blog-intro,.modo-cartoes .blog-lista-titulo,
+.modo-cartoes .blog-eyebrow,.modo-cartoes .blog-hero-copy p,.modo-cartoes .blog-hero-media{display:none}
+.modo-cartoes .blog-hero{padding:96px 0 0}
+.modo-cartoes .blog-hero h1{font-size:1.1rem;line-height:1.3;margin:0 0 10px}
+.modo-cartoes .blog-hero-grid{gap:0}
+.modo-cartoes .blog-main{padding-top:14px}
+.modo-cartoes .tema-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 6px;padding:0 16px 4px;scrollbar-width:none}
+.modo-cartoes .tema-chip{flex:none}
+/* seletor Cartões | Lista */
+.c-modos{display:inline-flex;gap:4px;padding:4px;margin-top:4px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.c-modos button{border:0;border-radius:99px;padding:8px 18px;background:transparent;color:#F1F6F1;font:600 14px/1 'Inter',sans-serif;cursor:pointer}
+.c-modos button[aria-pressed="true"]{background:#A5D6A7;color:#0C2215}
+.c-modos button:focus-visible{outline:2px solid #A5D6A7;outline-offset:2px}
 .cartoes{--noite:#0C2215;--verde:#A5D6A7;--laranja:#FF8A3D;--mola:cubic-bezier(.34,1.56,.64,1);--suave:cubic-bezier(.16,1,.3,1);--tit:'Poppins',sans-serif;
   color:#F1F6F1;line-height:1.4;margin:8px -8px 28px;scroll-margin-top:84px}
 .cartoes *{box-sizing:border-box}
@@ -8,7 +21,7 @@
 .cartoes button{font:inherit;color:inherit}
 .cartoes :focus-visible{outline:2px solid var(--verde);outline-offset:3px}
 
-.c-mesa{position:relative;height:min(680px,calc(100svh - 104px))}
+.c-mesa{position:relative;height:max(440px,min(680px,calc(100svh - 270px)))}  /* o cartão inteiro cabe na tela, abaixo do seletor e dos temas */
 .c-pilha{position:absolute;inset:2px 6px 28px}
 .cartoes .cartao{position:absolute;inset:0;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;perspective:1600px;
   transform-origin:50% 90%;transition:transform .32s var(--suave);will-change:transform;--sim:0;--nao:0;cursor:grab;border-radius:28px}
@@ -40,7 +53,7 @@
 .cartoes .info p{margin:0}
 .c-kicker{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--verde)}
 .cartoes .titulo{margin:0;font-family:var(--tit);font-weight:800;font-size:clamp(1.45rem,7vw,1.9rem);line-height:1.08;letter-spacing:-.015em;color:#fff}
-.cartoes .dica{font-size:14px;line-height:1.45;opacity:.92;border-left:2px solid var(--verde);padding-left:10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cartoes .dica{font-size:14px;line-height:1.45;opacity:.92;border-left:2px solid var(--verde);padding-left:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cartoes .virar{font-size:12px;font-weight:600;opacity:.8;display:flex;align-items:center;gap:6px}
 .cartoes .virar span{font-size:15px}
 
