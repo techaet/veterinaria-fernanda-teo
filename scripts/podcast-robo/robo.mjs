@@ -144,9 +144,16 @@ async function gerar(p, s, id) {
   await p.getByText(s.fonte, { exact: false }).first().waitFor({ timeout: 90000 });
   await p.waitForTimeout(3000);
   await fecharAvisos(p);
-  await p.locator('[aria-label="Resumo em Áudio"]').first().click();
   const d = p.getByRole('dialog');
-  await d.getByRole('button', { name: /Gere agora|Gerar mais tarde/ }).first().waitFor({ timeout: 30000 }); // a janela pode demorar a abrir
+  // desde 15/12/2026 o clique no cartão logo depois de criar o notebook às vezes é ignorado: clica de novo e, na última vez, recarrega o notebook
+  for (let i = 1; ; i++) {
+    if (i === 3) await abrir(p, p.url());
+    await p.locator('[aria-label="Resumo em Áudio"]').first().click();
+    // a janela pode demorar a abrir
+    if (await d.getByRole('button', { name: /Gere agora|Gerar mais tarde/ }).first().waitFor({ timeout: 20000 }).then(() => true, () => false)) break;
+    if (i === 3) throw new Error('a janela "Personalizar o Resumo em Áudio" não abriu depois de 3 cliques');
+    log(`${id}: a janela "Personalizar" não abriu no clique ${i}, tento de novo`);
+  }
   // passos que só confirmam o que o Google já deixa marcado: se a tela mudar, seguem sem travar e deixam nota no log (07/12/2026)
   const opcional = (passo, f) => f().catch(e => log(`${id}: pulei "${passo}" (a tela do Gemini Notebook mudou?): ${e.message.split('\n')[0]}`));
   await opcional('Análise detalhada', () => d.getByText('Análise detalhada', { exact: true }).click({ timeout: 5000 }));
