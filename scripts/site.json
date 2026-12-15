@@ -70,6 +70,13 @@
   "podcast_aviso": "Conversa em áudio gerada com inteligência artificial a partir do artigo da Dra. Fernanda Teo. Conteúdo educativo: não substitui a consulta.",
   "podcasts": [
     {
+      "artigo": "hot-spot-cao-verao-secar-pelo",
+      "titulo": "Como o subpelo molhado causa hot spot",
+      "data": "2026-12-15",
+      "duracao": "21 min",
+      "trecho": "Tudo começa com um incômodo minúsculo, uma coceirinha leve na pele. E a resposta programada do cão, ao longo de milhares de anos de evolução, é investigar e tentar aliviar isso, né?"
+    },
+    {
       "artigo": "musica-para-caes-e-gatos-o-que-os-estudos-mediram",
       "titulo": "Reggae acalma cães e gatos ignoram Mozart",
       "data": "2026-12-07",
