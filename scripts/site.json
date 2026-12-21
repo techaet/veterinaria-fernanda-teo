@@ -70,6 +70,13 @@
   "podcast_aviso": "Conversa em áudio gerada com inteligência artificial a partir do artigo da Dra. Fernanda Teo. Conteúdo educativo: não substitui a consulta.",
   "podcasts": [
     {
+      "artigo": "orelha-do-cao-verao-praia-piscina",
+      "titulo": "Como evitar otite canina depois da água",
+      "data": "2026-12-21",
+      "duracao": "26 min",
+      "trecho": "A anatomia do ouvido canino atua como um quebra-cabeça evolutivo que, na maioria das vezes, joga contra o sistema imunológico dele."
+    },
+    {
       "artigo": "arranhador-gato-arranha-sofa",
       "titulo": "Por que gatos arranham o sofá",
       "data": "2026-12-15",
