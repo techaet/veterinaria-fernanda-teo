@@ -70,6 +70,13 @@
   "podcast_aviso": "Conversa em áudio gerada com inteligência artificial a partir do artigo da Dra. Fernanda Teo. Conteúdo educativo: não substitui a consulta.",
   "podcasts": [
     {
+      "artigo": "consulta-em-casa-cao-gato-mais-calmos",
+      "titulo": "O medo no veterinário altera exames",
+      "data": "2026-12-28",
+      "duracao": "23 min",
+      "trecho": "Então, se uma visita anterior envolveu dor ou muito medo, a amígdala cerebral cria uma trilha neural fortíssima."
+    },
+    {
       "artigo": "caixa-de-transporte-gato-3-passos",
       "titulo": "Como acostumar gatos à caixa de transporte",
       "data": "2026-12-28",
